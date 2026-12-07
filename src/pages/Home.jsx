@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import FlourHero from '../components/FlourHero.jsx';
 import { MENU, money, priceOf } from '../lib/menu.js';
 import { useItem } from '../lib/useItem.js';
 import { Camera, Photo } from '../components/Icons.jsx';
@@ -12,14 +14,26 @@ const STEPS = [
   ['iii.', 'pickup day', 'collect it fresh on the day and time you chose. cash? bring EXACT change.'],
 ];
 
+// Temporary switcher to compare hero options. Set SHOW_PICKER = false once one is chosen.
+const SHOW_PICKER = true;
+const HEROES = [['a', 'A'], ['b', 'B'], ['c', 'C'], ['sage', 'old']];
+const readHero = () => { try { return localStorage.getItem('tbHero') || 'c'; } catch { return 'c'; } };
+
 export default function Home() {
   const { sel, open, back } = useItem();
+  const [hero, setHero] = useState(readHero);
+  const flour = hero !== 'sage' && !sel;
+  useEffect(() => {
+    document.documentElement.classList.toggle('has-flour', flour);
+    return () => document.documentElement.classList.remove('has-flour');
+  }, [flour]);
+  const pick = (h) => { setHero(h); try { localStorage.setItem('tbHero', h); } catch {} window.scrollTo(0, 0); };
   const scrollHow = (e) => { e.preventDefault(); document.getElementById('how')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   return (
     <>
       {sel ? <ItemView item={sel} crumb="home" onBack={back} onOpen={open} /> : (
         <div className="stack-xl">
-          <section className="tb-heroSec">
+          {hero !== 'sage' ? <FlourHero key={hero} variant={hero} /> : <section className="tb-heroSec">
             <Photo label="hero bake" className="tb-hero" />
             <h1 className="hero-h1">baked slow,<br /><span>shared warm.</span></h1>
             <p className="hero-p">everything is baked to pre-order — you pick one of this week's pickup days when you order.</p>
@@ -27,7 +41,7 @@ export default function Home() {
               <Link to="/menu" className="btn btn-dark btn-lg">order now</Link>
               <a href="#how" onClick={scrollHow} className="btn btn-outline btn-lg">how it works</a>
             </div>
-          </section>
+          </section>}
 
           <section className="week">
             <div className="week-head">
@@ -75,6 +89,12 @@ export default function Home() {
         </div>
       )}
       <ReviewBar />
+      {SHOW_PICKER && !sel && (
+        <div className="hero-picker" role="group" aria-label="hero option">
+          <span>hero:</span>
+          {HEROES.map(([id, l]) => <button key={id} aria-pressed={hero === id} onClick={() => pick(id)}>{l}</button>)}
+        </div>
+      )}
     </>
   );
 }

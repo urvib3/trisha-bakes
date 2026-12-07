@@ -294,7 +294,7 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 .how :focus-visible,.summary :focus-visible,.custom-box :focus-visible,.ig-banner :focus-visible{outline-color:var(--butter)}
 
 /* ── flour-wipe hero ── */
-.fh{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:140vh;height:140svh;margin-bottom:-62vh;margin-bottom:-62svh}
+.fh{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:140vh;height:140svh;margin-bottom:-40vh;margin-bottom:-40svh}
 .fh + .week{position:relative;z-index:2;padding-top:clamp(28px,4vw,48px)}
 .fh + .week::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--sage);border-radius:28px 28px 0 0;box-shadow:0 -18px 40px rgba(60,40,10,.18)}
 .fh-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#D6B98E url('/wood.jpg') center/cover no-repeat;color:var(--green);font-family:'Bricolage Grotesque',var(--f-body)}
@@ -316,3 +316,33 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 .has-flour .tb-header::before{content:'';position:absolute;inset:0 calc(50% - 50vw);background:var(--sage);opacity:var(--navbg,1);z-index:-1;box-shadow:0 1px 0 rgba(46,36,27,calc(.15 * var(--navbg,1)))}
 .has-flour .tb-header .tb-logo{opacity:var(--logo,1)}
 .has-flour .tb-links{border-color:transparent}
+/* home product showcase experiments */
+.sc-switch{display:flex;flex-wrap:wrap;gap:6px;margin:-8px 0 18px}
+.sc-switch button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.sc-switch button.on{background:var(--green);color:var(--butter);border-style:solid;border-color:var(--green)}
+.sc{position:relative}
+.sc-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;scrollbar-width:none;margin:0 -4px}
+.sc-track::-webkit-scrollbar{display:none}
+.sc-card{flex:0 0 clamp(250px,28vw,320px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 14px 18px;transition:transform .25s}
+.sc-card:hover{transform:translateY(-4px)}
+.sc-card>.pill{margin-top:auto}
+.sc-desc{flex:1}
+.sc-ph{aspect-ratio:4/3.4;border:0;border-radius:14px;background:var(--ph);color:var(--ph-ink);display:grid;place-items:center;cursor:pointer}
+.serif-26{font-family:var(--f-serif);font-variation-settings:'SOFT' 100,'WONK' 1;font-size:26px;font-weight:500;margin:4px 0 0}
+.sc-arrows{display:flex;gap:10px;justify-content:flex-end}
+.sc-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--green);background:transparent;color:var(--green);font-size:20px;cursor:pointer}
+.sc-arrows button:hover{background:var(--green);color:var(--butter)}
+.sc-pola .sc-track{padding:26px 10px 34px}
+.sc-pola .sc-card{background:#fffdf8;border-radius:4px;border:0;padding:12px 12px 20px;box-shadow:0 10px 24px rgba(60,40,10,.16);transform:rotate(var(--r))}
+.sc-pola .sc-card:hover{transform:rotate(0) translateY(-6px) scale(1.02)}
+.sc-pola .sc-ph{border-radius:2px;aspect-ratio:1}
+.sc-pola h3{font-family:'Nanum Pen Script',cursive;font-size:34px;font-variation-settings:normal}
+.spot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.spot-ph{aspect-ratio:1;border:0;border-radius:28px;background:var(--ph);color:var(--ph-ink);display:grid;place-items:center;cursor:pointer}
+.spot-body{display:flex;flex-direction:column;gap:12px}
+.spot-body h3{margin:0}
+.spot-pill{display:flex;width:min(260px,100%)}.spot-pill .pill{flex:1}
+.spot-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.spot-tabs button{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--green)}
+.spot-tabs button.on{background:var(--butter);border-color:var(--butter)}
+@media (max-width:760px){.spot{grid-template-columns:1fr}.sc-card{flex-basis:78vw}}

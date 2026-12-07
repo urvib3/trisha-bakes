@@ -1,10 +1,8 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import FlourHero from '../components/FlourHero.jsx';
-import { MENU, money, priceOf } from '../lib/menu.js';
 import { useItem } from '../lib/useItem.js';
-import { Camera } from '../components/Icons.jsx';
-import AddPill from '../components/AddPill.jsx';
+import Showcase from '../components/Showcase.jsx';
 import ItemView from '../components/ItemView.jsx';
 import { ReviewBar } from '../components/Layout.jsx';
 
@@ -33,17 +31,7 @@ export default function Home() {
               <h2 className="h2-xl">this week<em> —</em></h2>
               <Link to="/menu">full menu + details →</Link>
             </div>
-            {MENU.map((it) => (
-              <div key={it.name} className="tb-card tb-reveal week-row">
-                <button className="round-ph" onClick={() => open(it)} aria-label={'View details for ' + it.name}><Camera /></button>
-                <div className="week-text">
-                  <h3 className="serif-34"><button className="linkish" onClick={() => open(it)}>{it.name}</button></h3>
-                  <span className="muted">{it.desc}</span>
-                </div>
-                <span className="muted nowrap">{it.unit} · {money(priceOf(it.name, it.unit))}</span>
-                <div className="week-pill"><AddPill name={it.name} size={it.unit} /></div>
-              </div>
-            ))}
+            <Showcase open={open} />
           </section>
 
           <section id="how" className="how">

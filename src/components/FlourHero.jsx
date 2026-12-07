@@ -114,8 +114,7 @@ export default function FlourHero() {
     // scroll progress through the tall section → glide the name into the header logo
     const progress = () => {
       const r = sec.current.getBoundingClientRect();
-      const len = sec.current.offsetHeight - H;
-      return Math.max(0, Math.min(1, -r.top / Math.max(1, len * 0.6)));
+      return Math.max(0, Math.min(1, -r.top / Math.max(1, H * 0.85)));
     };
     const place = () => {
       const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
@@ -124,20 +123,17 @@ export default function FlourHero() {
       const lf = logo ? parseFloat(getComputedStyle(logo).fontSize) : 40;
       const s1 = lf / L.name.font;
       const sr = stage.current.getBoundingClientRect();
-      const tx = lr.left - sr.left, ty = lr.top - sr.top;
-      const x = n0.x + (tx - n0.x) * e, y = n0.y + (ty - n0.y) * e, s = 1 + (s1 - 1) * e;
+      const x = n0.x + (lr.left - n0.x) * e - sr.left, y = n0.y + (lr.top - n0.y) * e - sr.top, s = 1 + (s1 - 1) * e;
       const n = nameEl.current;
       n.style.transform = `translate(${x}px,${y}px) scale(${s})`;
       const docked = e > 0.985;
       n.style.visibility = docked ? 'hidden' : 'visible';
       n.style.zIndex = e > 0.35 ? 9 : 4;
       root.style.setProperty('--logo', docked ? 1 : 0);
-      root.style.setProperty('--navbg', Math.min(1, p * 1.5));
-      const fade = 1 - Math.min(1, p * 2.2);
-      cv.current.style.opacity = airCv.current.style.opacity = fade;
-      cv.current.style.transform = `translateY(${-p * 120}px)`;
-      copyEl.current.style.opacity = 1 - Math.min(1, p * 2.5);
-      copyEl.current.style.transform = `translateY(${-p * 80}px)`;
+      root.style.setProperty('--navbg', Math.max(0, Math.min(1, (p - 0.7) / 0.3)));
+      airCv.current.style.opacity = 1 - p;
+      copyEl.current.style.opacity = 1 - Math.min(1, p * 2.6);
+      copyEl.current.style.transform = `translateY(${p * 60}px)`;
     };
     const loop = () => {
       frame++;

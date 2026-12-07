@@ -359,19 +359,19 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 .sc-pola .sc-track{padding-left:14px;padding-right:14px;margin:0 -14px}
 /* menu: editorial, non-uniform grid */
 @media (min-width:900px){
-  .menu-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 36px;align-items:start}
+  .menu-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:44px 36px;align-items:start}
   .menu-grid>.menu-card:nth-child(5n+1){grid-column:span 7}
-  .menu-grid>.menu-card:nth-child(5n+2){grid-column:span 5;margin-top:120px}
+  .menu-grid>.menu-card:nth-child(5n+2){grid-column:span 5;margin-top:28px}
   .menu-grid>.menu-card:nth-child(5n+3){grid-column:span 4}
-  .menu-grid>.menu-card:nth-child(5n+4){grid-column:span 4;margin-top:80px}
-  .menu-grid>.menu-card:nth-child(5n+5){grid-column:span 4;margin-top:-40px}
+  .menu-grid>.menu-card:nth-child(5n+4){grid-column:span 4;margin-top:40px}
+  .menu-grid>.menu-card:nth-child(5n+5){grid-column:span 4;margin-top:-16px}
   .menu-grid>.custom-box{grid-column:span 8;align-self:center}
   .menu-grid>.menu-card:nth-child(5n+1) .serif-32{font-size:44px}
 }
-.menu-grid>.menu-card:nth-child(5n+1) .arch-card{aspect-ratio:7/5;border-radius:28px}
-.menu-grid>.menu-card:nth-child(5n+2) .arch-card{aspect-ratio:4/5;border-radius:999px 999px 18px 18px}
+.menu-grid>.menu-card:nth-child(5n+1) .arch-card{aspect-ratio:3/2;border-radius:28px}
+.menu-grid>.menu-card:nth-child(5n+2) .arch-card{aspect-ratio:1;border-radius:999px 999px 18px 18px}
 .menu-grid>.menu-card:nth-child(5n+3) .arch-card{aspect-ratio:1;border-radius:50%}
-.menu-grid>.menu-card:nth-child(5n+4) .arch-card{aspect-ratio:3/4;border-radius:18px;transform:rotate(-2deg)}
+.menu-grid>.menu-card:nth-child(5n+4) .arch-card{aspect-ratio:4/5;border-radius:18px;transform:rotate(-2deg)}
 .menu-grid>.menu-card:nth-child(5n+5) .arch-card{aspect-ratio:1;border-radius:62% 38% 46% 54% / 55% 45% 55% 45%}
 .menu-grid .arch-card{transition:transform .35s,border-radius .6s}
 .menu-grid .arch-card:hover{transform:translateY(-6px) rotate(0)}

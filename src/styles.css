@@ -294,7 +294,7 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 .how :focus-visible,.summary :focus-visible,.custom-box :focus-visible,.ig-banner :focus-visible{outline-color:var(--butter)}
 
 /* ── flour-wipe hero ── */
-.fh{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:100vh;height:100svh;margin-bottom:calc(-28px - clamp(48px,6vw,72px))}
+.fh{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:100vh;height:100svh;margin-bottom:calc(-1 * clamp(48px,6vw,72px))}
 .fh + .week{position:relative;z-index:2;padding-top:clamp(28px,4vw,48px)}
 .fh + .week::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--sage);border-radius:28px 28px 0 0;box-shadow:0 -18px 40px rgba(60,40,10,.18)}
 .fh-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#D6B98E url('/wood.jpg') center/cover no-repeat;color:var(--green);font-family:'Bricolage Grotesque',var(--f-body)}

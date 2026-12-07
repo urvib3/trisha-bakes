@@ -17,9 +17,9 @@ function layout(W, H) {
     const y = Math.max(W < 640 ? 150 : 110, (H - block) / 2 + 20);
     return { phone, k, name: { font, cx: true, y }, copy: { top: y + font * 1.2, left: W * 0.06, right: W * 0.06, align: 'center' } };
   }
-  const k = Math.min(W / 1280, H / 860);
-  const oy = (H - 860 * k) / 2;
-  return { k, name: { font: 230 * k, cx: true, y: oy + 215 * k, dyFrac: -0.15 }, copy: { top: oy + 520 * k, left: W * 0.08, right: W * 0.08, align: 'center' } };
+  const k = Math.min(W / 1180, H / 780);
+  const oy = (H - 780 * k) / 2;
+  return { k, name: { font: 270 * k, cx: true, y: oy + 185 * k, dyFrac: -0.15 }, copy: { top: oy + 500 * k, left: W * 0.08, right: W * 0.08, align: 'center' } };
 }
 
 export default function FlourHero() {

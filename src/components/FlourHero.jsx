@@ -1,49 +1,30 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-// sample photo for now; swap public/hero.jpg for a real one
-const HERO_PHOTO = import.meta.env.BASE_URL + 'hero.jpg';
 
 // ── Flour-wipe hero on a light wood counter ──
 // Flour falls, a "hand" wipes it off to reveal the name, and as you scroll the
 // name glides into the header to become the logo. Ported from the
-// SageHeroPhotoSide / Plate / Polaroid boards. Layouts are drawn on a
-// 1280×860 design and scaled; phones get their own stacked layout.
-// variant: 'a' photo right · 'b' round plate photo · 'c' tilted polaroid
+// SageHeroFlourWood board (photo removed). Layouts are drawn on a
+// 1280×860 design and scaled; phones and portrait tablets get their own.
 
-function layout(v, W, H) {
-  // phones and portrait tablets get a stacked layout (name, copy, then photo)
+function layout(W, H) {
+  // phones and portrait tablets: stacked; wider screens: the 1280×860 design, scaled
   const phone = W < 760 || (H > W * 1.1 && W < 1100);
   if (phone) {
     const k = Math.max(0.85, Math.min(W / 390, H / 760, 2));
     const font = Math.min(W * 0.88 / 4.25, 220);
-    const name = { font, cx: true, y: Math.max(W < 640 ? 150 : 110, H * 0.15) };
-    const copy = { top: name.y + font * 1.15, left: W * 0.06, right: W * 0.06, align: 'center' };
-    const photo =
-      v === 'a' ? { w: 220 * k, h: 300 * k, r: '' } :
-      v === 'b' ? { w: 340 * k, h: 340 * k, r: '50%', plate: true } :
-                  { w: 180 * k, h: 208 * k, r: '6px', polaroid: true, rot: -7 };
-    return { name, copy, photo, phone, k };
+    const block = font * 1.2 + 230 * Math.min(k, 1.4); // name + copy
+    const y = Math.max(W < 640 ? 150 : 110, (H - block) / 2 + 20);
+    return { phone, k, name: { font, cx: true, y }, copy: { top: y + font * 1.2, left: W * 0.06, right: W * 0.06, align: 'center' } };
   }
   const k = Math.min(W / 1280, H / 860);
-  const ox = (W - 1280 * k) / 2, oy = (H - 860 * k) / 2;
-  const X = (x) => ox + x * k, Y = (y) => oy + y * k;
-  if (v === 'a') return {
-    name: { font: 150 * k, x: X(72), y: Y(170) },
-    copy: { top: Y(470), left: X(72), width: 620 * k, align: 'left' },
-    photo: { x: X(770), y: Y(120), w: 430 * k, h: 600 * k, r: `${215 * k}px ${215 * k}px ${28 * k}px ${28 * k}px` }, k };
-  if (v === 'b') return {
-    name: { font: 190 * k, cx: true, y: Y(100) },
-    copy: { top: Y(395), left: X(0), right: ox, align: 'center' },
-    photo: { x: X(330), y: Y(560), w: 620 * k, h: 620 * k, r: '50%', plate: true }, k };
-  return {
-    name: { font: 230 * k, cx: true, y: Y(225), dyFrac: -0.15 },
-    copy: { top: Y(560), left: X(380), right: ox, align: 'center' },
-    photo: { x: X(76), y: Y(470), w: 260 * k, h: 300 * k, r: '6px', polaroid: true, rot: -7 }, k };
+  const oy = (H - 860 * k) / 2;
+  return { k, name: { font: 230 * k, cx: true, y: oy + 215 * k, dyFrac: -0.15 }, copy: { top: oy + 520 * k, left: W * 0.08, right: W * 0.08, align: 'center' } };
 }
 
-export default function FlourHero({ variant = 'c' }) {
+export default function FlourHero() {
   const sec = useRef(null), stage = useRef(null), cv = useRef(null), airCv = useRef(null);
-  const nameEl = useRef(null), copyEl = useRef(null), photoEl = useRef(null);
+  const nameEl = useRef(null), copyEl = useRef(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -69,7 +50,7 @@ export default function FlourHero({ variant = 'c' }) {
       const blobs = 64, grains = Math.round(3600 * Math.max(0.4, area()));
       for (let i = 0; i < blobs; i++) {
         const heavy = i < 44; const [x, y] = spot(heavy);
-        const r = (heavy ? 60 + Math.random() * 120 : 40 + Math.random() * 100) * Math.max(0.55, L.k || W / 1280);
+        const r = (heavy ? 60 + Math.random() * 120 : 40 + Math.random() * 100) * Math.max(0.55, L.phone ? W / 700 : L.k);
         falling.push({ x, ty: y, r, a: heavy ? 0.9 : 0.1 + Math.random() * 0.14, drift: true, delay: 30 + Math.random() * 90 });
       }
       for (let i = 0; i < grains; i++) {
@@ -114,10 +95,8 @@ export default function FlourHero({ variant = 'c' }) {
     };
 
     const setup = () => {
-      sec.current.classList.remove('stacked'); sec.current.style.height = ''; stage.current.style.height = '';
       W = stage.current.clientWidth; H = stage.current.clientHeight;
-      if (layout(variant, W, H).phone) sec.current.classList.add('stacked');
-      L = layout(variant, W, H);
+      L = layout(W, H);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       for (const c of [cv.current, airCv.current]) { c.width = W * dpr; c.height = H * dpr; }
       ctx = cv.current.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -129,33 +108,12 @@ export default function FlourHero({ variant = 'c' }) {
       const c = copyEl.current, cs = L.copy;
       Object.assign(c.style, { top: cs.top + 'px', left: cs.left + 'px', right: cs.right != null ? cs.right + 'px' : 'auto', width: cs.width ? cs.width + 'px' : 'auto', alignItems: cs.align === 'left' ? 'flex-start' : 'center', textAlign: cs.align });
       c.style.setProperty('--k', L.phone ? Math.min(1, 0.62 * L.k) : Math.max(0.6, L.k));
-      const ph = photoEl.current, P = { ...L.photo };
-      if (L.phone) {
-        // phones: photo always sits below the buttons and shrinks to fit what's left
-        const below = c.offsetTop + c.offsetHeight + 28;
-        const room = H - below - (P.plate ? -P.h * 0.45 : 80);
-        const scale = Math.max(0.45, Math.min(1, room / P.h));
-        P.w *= scale; P.h *= scale; P.x = (W - P.w) / 2; P.y = below;
-        if (!P.r) P.r = `${P.w / 2}px ${P.w / 2}px 20px 20px`;
-        // grow the stage so the whole photo shows; the hero then scrolls like a normal section
-        const tall = Math.ceil(P.y + P.h * (P.plate ? 0.7 : 1) + 90);
-        if (tall > H) {
-          H = tall; stage.current.style.height = H + 'px';
-          const dpr2 = Math.min(window.devicePixelRatio || 1, 2);
-          for (const cc of [cv.current, airCv.current]) { cc.height = H * dpr2; }
-          ctx.setTransform(dpr2, 0, 0, dpr2, 0, 0); air.setTransform(dpr2, 0, 0, dpr2, 0, 0);
-        }
-        sec.current.style.height = H + 'px';
-      }
-      Object.assign(ph.style, { left: P.x + 'px', top: P.y + 'px', width: P.w + 'px', height: P.h + 'px', borderRadius: P.r, rotate: (P.rot || 0) + 'deg' });
-      ph.className = 'fh-photo' + (P.polaroid ? ' polaroid' : '') + (P.plate ? ' plate' : '');
       start();
     };
 
     // scroll progress through the tall section → glide the name into the header logo
     const progress = () => {
       const r = sec.current.getBoundingClientRect();
-      if (L.phone) return Math.max(0, Math.min(1, -r.top / (window.innerHeight * 0.3)));
       const len = sec.current.offsetHeight - H;
       return Math.max(0, Math.min(1, -r.top / Math.max(1, len * 0.6)));
     };
@@ -178,11 +136,8 @@ export default function FlourHero({ variant = 'c' }) {
       const fade = 1 - Math.min(1, p * 2.2);
       cv.current.style.opacity = airCv.current.style.opacity = fade;
       cv.current.style.transform = `translateY(${-p * 120}px)`;
-      // stacked (phone/tablet): photo and copy stay put; the menu sheet slides over them
-      photoEl.current.style.opacity = 1;
-      photoEl.current.style.translate = L.phone ? '0 0' : `0 ${-p * 60}px`;
-      copyEl.current.style.opacity = L.phone ? 1 : 1 - Math.min(1, p * 2.5);
-      copyEl.current.style.transform = L.phone ? 'none' : `translateY(${-p * 80}px)`;
+      copyEl.current.style.opacity = 1 - Math.min(1, p * 2.5);
+      copyEl.current.style.transform = `translateY(${-p * 80}px)`;
     };
     const loop = () => {
       frame++;
@@ -238,13 +193,12 @@ export default function FlourHero({ variant = 'c' }) {
       window.removeEventListener('resize', onResize);
       root.style.removeProperty('--logo'); root.style.removeProperty('--navbg');
     };
-  }, [variant]);
+  }, []);
 
   const scrollHow = (e) => { e.preventDefault(); document.getElementById('how')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   return (
     <section ref={sec} className="fh">
       <div ref={stage} className="fh-stage">
-        <div ref={photoEl} className="fh-photo"><img src={HERO_PHOTO} alt="chocolate chip cookies on parchment on a wooden board" /></div>
         <h1 ref={nameEl} className="fh-name">trisha bakes</h1>
         <canvas ref={cv} className="fh-flour" aria-hidden="true" />
         <canvas ref={airCv} className="fh-flour fh-air" aria-hidden="true" />

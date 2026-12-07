@@ -1,6 +1,6 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useCart } from '../lib/cart.jsx';
-import { Basket } from './Icons.jsx';
+import { Basket, Instagram } from './Icons.jsx';
 import Roll from './Roll.jsx';
 
 const LOGO = 'trisha bakes'.split('');
@@ -29,6 +29,7 @@ export function Header() {
           <NavLink key={to} to={to} end className={({ isActive }) => (isActive ? 'active' : '')} onClick={(e) => samePage(e, to, pathname)}>{label}</NavLink>
         ))}
       </nav>
+      <a href="https://instagram.com/trisha_bakes" target="_blank" rel="noopener noreferrer" className="tb-ig" aria-label="trisha bakes on instagram (opens in a new tab)"><Instagram /></a>
       <Link to="/order" className={'tb-order' + (onOrder ? ' on' : '')} aria-label={count ? `order, ${count} in basket` : 'order'}>
         <Basket /><span className="tb-order-label">order</span>
         {count > 0 && <span className="badge"><Roll value={count} /></span>}

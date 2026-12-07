@@ -10,16 +10,18 @@ import { Camera } from './Icons.jsx';
 // variant: 'a' photo right · 'b' round plate photo · 'c' tilted polaroid
 
 function layout(v, W, H) {
-  const phone = W < 760;
+  // phones and portrait tablets get a stacked layout (name, copy, then photo)
+  const phone = W < 760 || (H > W * 1.1 && W < 1100);
   if (phone) {
-    const k = W / 390;
-    const name = { font: Math.min(96, 88 * k), cx: true, y: H * 0.2 };
-    const copy = { top: H * 0.2 + 120 * k, left: 20, right: 20, align: 'center' };
+    const k = Math.max(0.85, Math.min(W / 390, H / 760, 2));
+    const font = Math.min(W * 0.88 / 4.25, 220);
+    const name = { font, cx: true, y: Math.max(W < 640 ? 150 : 110, H * 0.15) };
+    const copy = { top: name.y + font * 1.15, left: W * 0.06, right: W * 0.06, align: 'center' };
     const photo =
-      v === 'a' ? { x: W * 0.5 - 110, y: H * 0.62, w: 220, h: 300, r: '110px 110px 20px 20px' } :
-      v === 'b' ? { x: W * 0.5 - 170, y: H * 0.7, w: 340, h: 340, r: '50%' } :
-                  { x: W * 0.5 - 85, y: H * 0.64, w: 170, h: 196, r: '6px', polaroid: true, rot: -7 };
-    return { name, copy, photo, phone };
+      v === 'a' ? { w: 220 * k, h: 300 * k, r: '' } :
+      v === 'b' ? { w: 340 * k, h: 340 * k, r: '50%', plate: true } :
+                  { w: 180 * k, h: 208 * k, r: '6px', polaroid: true, rot: -7 };
+    return { name, copy, photo, phone, k };
   }
   const k = Math.min(W / 1280, H / 860);
   const ox = (W - 1280 * k) / 2, oy = (H - 860 * k) / 2;
@@ -111,7 +113,9 @@ export default function FlourHero({ variant = 'c' }) {
     };
 
     const setup = () => {
+      sec.current.classList.remove('stacked'); sec.current.style.height = ''; stage.current.style.height = '';
       W = stage.current.clientWidth; H = stage.current.clientHeight;
+      if (layout(variant, W, H).phone) sec.current.classList.add('stacked');
       L = layout(variant, W, H);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       for (const c of [cv.current, airCv.current]) { c.width = W * dpr; c.height = H * dpr; }
@@ -123,8 +127,25 @@ export default function FlourHero({ variant = 'c' }) {
       n0 = { x: L.name.cx ? (W - w) / 2 : L.name.x, y: L.name.y + (L.name.dyFrac || 0) * h, w, h };
       const c = copyEl.current, cs = L.copy;
       Object.assign(c.style, { top: cs.top + 'px', left: cs.left + 'px', right: cs.right != null ? cs.right + 'px' : 'auto', width: cs.width ? cs.width + 'px' : 'auto', alignItems: cs.align === 'left' ? 'flex-start' : 'center', textAlign: cs.align });
-      c.style.setProperty('--k', L.phone ? 0.62 : Math.max(0.6, L.k));
-      const ph = photoEl.current, P = L.photo;
+      c.style.setProperty('--k', L.phone ? Math.min(1, 0.62 * L.k) : Math.max(0.6, L.k));
+      const ph = photoEl.current, P = { ...L.photo };
+      if (L.phone) {
+        // phones: photo always sits below the buttons and shrinks to fit what's left
+        const below = c.offsetTop + c.offsetHeight + 28;
+        const room = H - below - (P.plate ? -P.h * 0.45 : 80);
+        const scale = Math.max(0.45, Math.min(1, room / P.h));
+        P.w *= scale; P.h *= scale; P.x = (W - P.w) / 2; P.y = below;
+        if (!P.r) P.r = `${P.w / 2}px ${P.w / 2}px 20px 20px`;
+        // grow the stage so the whole photo shows; the hero then scrolls like a normal section
+        const tall = Math.ceil(P.y + P.h * (P.plate ? 0.7 : 1) + 90);
+        if (tall > H) {
+          H = tall; stage.current.style.height = H + 'px';
+          const dpr2 = Math.min(window.devicePixelRatio || 1, 2);
+          for (const cc of [cv.current, airCv.current]) { cc.height = H * dpr2; }
+          ctx.setTransform(dpr2, 0, 0, dpr2, 0, 0); air.setTransform(dpr2, 0, 0, dpr2, 0, 0);
+        }
+        sec.current.style.height = H + 'px';
+      }
       Object.assign(ph.style, { left: P.x + 'px', top: P.y + 'px', width: P.w + 'px', height: P.h + 'px', borderRadius: P.r, rotate: (P.rot || 0) + 'deg' });
       ph.className = 'fh-photo' + (P.polaroid ? ' polaroid' : '') + (P.plate ? ' plate' : '');
       start();
@@ -133,6 +154,7 @@ export default function FlourHero({ variant = 'c' }) {
     // scroll progress through the tall section → glide the name into the header logo
     const progress = () => {
       const r = sec.current.getBoundingClientRect();
+      if (L.phone) return Math.max(0, Math.min(1, -r.top / (window.innerHeight * 0.3)));
       const len = sec.current.offsetHeight - H;
       return Math.max(0, Math.min(1, -r.top / Math.max(1, len * 0.6)));
     };
@@ -155,10 +177,11 @@ export default function FlourHero({ variant = 'c' }) {
       const fade = 1 - Math.min(1, p * 2.2);
       cv.current.style.opacity = airCv.current.style.opacity = fade;
       cv.current.style.transform = `translateY(${-p * 120}px)`;
-      photoEl.current.style.opacity = 1 - Math.min(1, p * 2);
-      photoEl.current.style.translate = `0 ${-p * 140}px`;
-      copyEl.current.style.opacity = 1 - Math.min(1, p * 2.5);
-      copyEl.current.style.transform = `translateY(${-p * 80}px)`;
+      // stacked (phone/tablet): photo and copy stay put; the menu sheet slides over them
+      photoEl.current.style.opacity = 1;
+      photoEl.current.style.translate = L.phone ? '0 0' : `0 ${-p * 60}px`;
+      copyEl.current.style.opacity = L.phone ? 1 : 1 - Math.min(1, p * 2.5);
+      copyEl.current.style.transform = L.phone ? 'none' : `translateY(${-p * 80}px)`;
     };
     const loop = () => {
       frame++;

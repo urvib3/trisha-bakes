@@ -376,3 +376,43 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 .menu-grid .arch-card{transition:transform .35s,border-radius .6s}
 .menu-grid .arch-card:hover{transform:translateY(-6px) rotate(0)}
 @media (min-width:900px){.menu-grid .menu-card>.pill{max-width:320px;width:100%}.menu-grid>.custom-box{grid-column:3 / span 8}}
+/* ===== creative layer: varied shapes, offsets, rhythm ===== */
+/* home: how it works — oversized numerals, staircase steps, organic corners */
+.how{border-radius:28px 120px 28px 28px;position:relative;overflow:hidden}
+.how::after{content:'';position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;border:1px dashed rgba(237,184,92,.35);pointer-events:none}
+.how-step{border-top:0;padding-top:0;position:relative}
+.how-n{font-size:clamp(56px,6vw,88px);line-height:.8;opacity:.9}
+@media (min-width:900px){.how-step:nth-child(2){margin-top:44px}.how-step:nth-child(3){margin-top:88px}}
+/* home: pay panels — overlapping, tilted, different radii */
+@media (min-width:900px){
+  .pay-panels{gap:0;align-items:flex-start;padding:0 2%}
+  .panel-light{transform:rotate(-1.5deg);border-radius:24px 24px 24px 90px;margin-top:40px;z-index:1}
+  .panel-butter{transform:rotate(1.2deg) translateX(-24px);border-radius:90px 24px 24px 24px;z-index:2;box-shadow:0 18px 40px rgba(60,40,10,.16)}
+}
+/* week heading: offset switcher */
+.week-head h2{position:relative}
+.week-head h2::after{content:'';position:absolute;left:-14px;top:-10px;width:64px;height:64px;border-radius:50%;background:var(--butter);opacity:.28;z-index:-1}
+/* menu intro: tilted note card */
+.info-strip{transform:rotate(1.5deg);border-radius:6px 22px 6px 22px;box-shadow:0 12px 26px rgba(80,55,25,.1)}
+.custom-box{border-radius:24px 24px 110px 24px}
+/* about: overlapping hero, staggered values, mosaic gallery */
+@media (min-width:900px){
+  .about-hero{flex-wrap:nowrap;gap:0}
+  .about-ph{flex:0 0 44%;margin-right:-6%;transform:rotate(-2deg);border-radius:240px 240px 24px 24px}
+  .about-text{background:var(--card);border-radius:28px 28px 28px 120px;padding:48px 48px 48px 8%;z-index:1;box-shadow:0 20px 44px rgba(80,55,25,.12)}
+  .value:nth-child(1){border-radius:24px 80px 24px 24px}
+  .value:nth-child(2){margin-top:48px;border-radius:50% 50% 24px 24px/90px 90px 24px 24px;text-align:center;align-items:center}
+  .value:nth-child(3){margin-top:16px;transform:rotate(1.5deg);border-radius:8px}
+  .gallery{grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:16px}
+  .gal{aspect-ratio:auto}
+  .gal:nth-child(1){grid-row:span 2;border-radius:200px 20px 20px 20px}
+  .gal:nth-child(2){grid-column:span 2;border-radius:20px 20px 100px 20px}
+  .gal:nth-child(3){grid-column:span 2;border-radius:999px}
+}
+.ig-banner{border-radius:120px 28px 28px 28px}
+/* faq: offset list, rounded cta blob */
+@media (min-width:900px){.faq{margin-left:8%}}
+.faq-cta{border-radius:28px 140px 28px 28px}
+/* order: summary as a tab card */
+.summary{border-radius:24px 24px 24px 90px}
+@media (max-width:760px){.ig-banner{border-radius:64px 24px 24px 24px}.how{border-radius:24px 64px 24px 24px}.faq-cta{border-radius:24px 64px 24px 24px}}

@@ -49,8 +49,8 @@ em{font-style:italic}
 .tb-links a.active{font-weight:600;text-decoration:underline;text-decoration-color:var(--butter);text-decoration-thickness:2px;text-underline-offset:6px}
 .tb-order{text-decoration:none;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--green);color:var(--butter);border-radius:999px;font-weight:500;gap:8px}
 .tb-order:hover{color:var(--butter)}
-.tb-ig{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--green);color:var(--green);margin-left:-8px}
-.tb-ig:hover{background:var(--green);color:var(--butter)}
+.tb-ig{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--green);margin-left:-12px}
+.tb-ig:hover{color:var(--accent)}
 .tb-order.on{background:var(--butter);color:var(--green);font-weight:600}
 .tb-order .badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--butter);color:var(--green);font-size:13px;font-weight:700;overflow:hidden}
 .tb-order.on .badge{background:var(--green);color:var(--butter)}

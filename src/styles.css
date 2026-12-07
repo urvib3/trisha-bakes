@@ -416,3 +416,10 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 /* order: summary as a tab card */
 .summary{border-radius:24px 24px 24px 90px}
 @media (max-width:760px){.ig-banner{border-radius:64px 24px 24px 24px}.how{border-radius:24px 64px 24px 24px}.faq-cta{border-radius:24px 64px 24px 24px}}
+@media (min-width:900px){
+  .pay-panels{padding:20px 1% 40px}
+  .pay-panels .panel{padding:52px 56px;min-height:300px;gap:16px;font-size:17px;justify-content:center}
+  .panel-light{transform:rotate(-1deg);margin-top:56px}
+  .panel-butter{transform:rotate(.8deg) translateX(-16px)}
+  .pay-panels .serif-32{font-size:clamp(32px,2.8vw,42px)}
+}

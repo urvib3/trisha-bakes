@@ -17,7 +17,7 @@ export function fly() {
     const dx = r.left + r.width / 2 - pt.x, dy = r.top + r.height / 2 - pt.y;
     const outer = document.createElement('div'), dot = document.createElement('div');
     outer.style.cssText = `position:fixed;left:${pt.x - 8}px;top:${pt.y - 8}px;pointer-events:none;z-index:9999`;
-    dot.style.cssText = 'width:16px;height:16px;border-radius:50%;background:#F3D77A;border:2px solid #2F3A2C;box-sizing:border-box';
+    dot.style.cssText = 'width:16px;height:16px;border-radius:50%;background:#EDB85C;border:2px solid #2E241B;box-sizing:border-box';
     outer.appendChild(dot); document.body.appendChild(outer);
     outer.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${dx}px)` }], { duration: 650, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
     const a = dot.animate([{ transform: 'translateY(0) scale(1)', opacity: 1 }, { transform: `translateY(${dy}px) scale(.45)`, opacity: 0.7 }], { duration: 650, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
@@ -32,7 +32,7 @@ export function sprinkle(el) {
     if (!el || reducedMotion()) return;
     const r = el.getBoundingClientRect();
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    const colors = ['#F3D77A', '#2F3A2C', '#E8A598', '#9DB08A', '#C9A15A'];
+    const colors = ['#EDB85C', '#2E241B', '#E8A598', '#FFF8EC', '#B9773A'];
     for (let i = 0; i < 48; i++) {
       const d = document.createElement('div');
       d.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;width:4px;height:11px;border-radius:3px;background:${colors[i % colors.length]};pointer-events:none;z-index:9999`;

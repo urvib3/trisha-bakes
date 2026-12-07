@@ -9,7 +9,7 @@ export const Pin = () => (
 );
 // ── tb-fx: hand-drawn underline ──
 export const Underline = ({ children }) => (
-  <span className="tb-ul">{children}<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13 C 45 4, 80 19, 115 10 S 170 6, 197 12" stroke="#E2B93B" strokeWidth="5" strokeLinecap="round" fill="none" vectorEffect="non-scaling-stroke" /></svg></span>
+  <span className="tb-ul">{children}<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13 C 45 4, 80 19, 115 10 S 170 6, 197 12" stroke="#C98A3D" strokeWidth="5" strokeLinecap="round" fill="none" vectorEffect="non-scaling-stroke" /></svg></span>
 );
 export const Photo = ({ label, className = '', children, ...rest }) => (
   <div role="img" aria-label={'Photo placeholder: ' + label} className={'ph ' + className} {...rest}>{children ?? <><Camera size={30} /><span>{label}</span></>}</div>

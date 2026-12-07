@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Camera } from './Icons.jsx';
+// sample photo for now; swap public/hero.jpg for a real one
+const HERO_PHOTO = import.meta.env.BASE_URL + 'hero.jpg';
 
 // ── Flour-wipe hero on a light wood counter ──
 // Flour falls, a "hand" wipes it off to reveal the name, and as you scroll the
@@ -243,7 +244,7 @@ export default function FlourHero({ variant = 'c' }) {
   return (
     <section ref={sec} className="fh">
       <div ref={stage} className="fh-stage">
-        <div ref={photoEl} className="fh-photo" role="img" aria-label="Photo placeholder: hero bake"><Camera size={34} /><span>your photo</span></div>
+        <div ref={photoEl} className="fh-photo"><img src={HERO_PHOTO} alt="chocolate chip cookies on parchment on a wooden board" /></div>
         <h1 ref={nameEl} className="fh-name">trisha bakes</h1>
         <canvas ref={cv} className="fh-flour" aria-hidden="true" />
         <canvas ref={airCv} className="fh-flour fh-air" aria-hidden="true" />

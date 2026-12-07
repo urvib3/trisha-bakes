@@ -124,6 +124,8 @@ em{font-style:italic}
 .week-text{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px}
 .serif-34 .linkish{font-size:30px}
 .week-pill{display:flex;flex:0 0 230px;width:230px}
+.week-pill .pill{flex:1}
+.menu-card>.pill{margin-top:auto}
 @media (max-width:640px){.week-pill{flex:1 1 100%;width:auto}}
 .how{background:var(--wood-dark);color:var(--sage);border-radius:28px;padding:clamp(25px,5.6vw,56px);display:flex;flex-direction:column;gap:36px;scroll-margin-top:20px}
 .how-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
@@ -139,7 +141,7 @@ em{font-style:italic}
 section .panel-light{padding:24px 26px}
 
 /* pills */
-.pill{flex:1;min-height:48px;border-radius:999px;font-size:16px;font-weight:500;display:flex;align-items:center}
+.pill{flex:0 0 auto;min-height:48px;border-radius:999px;font-size:16px;font-weight:500;display:flex;align-items:center}
 .pill-add{border:1.5px solid var(--green);background:transparent;color:var(--green);justify-content:center}
 .pill-add:hover{background:var(--green);color:var(--butter)}
 .pill-add.big{min-height:56px;border:0;background:var(--green);color:var(--butter);font-size:17px;font-weight:600}
@@ -327,8 +329,11 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 .fh-btn.dark{background:var(--green);color:var(--butter)} .fh-btn.dark:hover{color:#fff}
 .fh-btn.line{border:1.5px solid var(--green);color:var(--green)}
 .fh-photo{position:absolute;z-index:3;background:linear-gradient(160deg,#E4D9C3,#CDBE9F);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#6B5A3E;font:600 14px 'Bricolage Grotesque',sans-serif;box-shadow:0 30px 60px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.2);will-change:transform,opacity}
+.fh-photo{overflow:hidden}
+.fh-photo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.fh-photo.polaroid img{border-radius:0}
 .fh-photo.polaroid{border:12px solid #F7F4EA;border-bottom-width:46px}
-.fh-photo.plate{justify-content:flex-start;padding-top:12%}
+.fh-photo.plate{padding:0}
 .fh-again{position:absolute;right:28px;bottom:18px;z-index:9;border:1.5px solid var(--green);background:transparent;color:var(--green);border-radius:999px;min-height:44px;padding:0 16px;font:600 13px 'Bricolage Grotesque',sans-serif}
 /* home with flour hero: header floats over it; logo appears once the name docks */
 .has-flour .tb-header{position:fixed;top:0;left:0;right:0;z-index:20;max-width:1120px;margin:0 auto;padding:24px clamp(16px,5vw,40px) 14px}

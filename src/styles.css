@@ -15,11 +15,11 @@ button,input,textarea{font-family:inherit}
 button{cursor:pointer}
 em{font-style:italic}
 .page{min-height:100vh}
-.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,5vw,40px);display:flex;flex-direction:column;gap:clamp(40px,6vw,64px)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(16px,3.5vw,48px);display:flex;flex-direction:column;gap:clamp(32px,4vw,48px)}
 .muted{color:var(--muted)} .sage{color:var(--line)} .butter{color:var(--butter)} .bold{font-weight:600} .nowrap{white-space:nowrap}
 .small{font-size:14px} .normal{font-weight:400} .m0{margin:0} .u{text-decoration:underline} .inherit{color:inherit}
 .eyebrow{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)} .eyebrow.dark{color:var(--green)}
-.stack-xl{display:flex;flex-direction:column;gap:clamp(56px,9vw,96px)}
+.stack-xl{display:flex;flex-direction:column;gap:clamp(48px,6vw,72px)}
 .stack-l{display:flex;flex-direction:column;gap:clamp(48px,7vw,72px)}
 .stack-s{display:flex;flex-direction:column;gap:14px} .stack-xs{display:flex;flex-direction:column;gap:4px}
 .btn-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
@@ -312,7 +312,7 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 .fh-btn.line{border:1.5px solid var(--green);color:var(--green)}
 .fh-again{position:absolute;right:28px;bottom:18px;z-index:9;border:1.5px solid var(--green);background:transparent;color:var(--green);border-radius:999px;min-height:44px;padding:0 16px;font:600 13px 'Bricolage Grotesque',sans-serif}
 /* home with flour hero: header floats over it; logo appears once the name docks */
-.has-flour .tb-header{position:fixed;top:0;left:0;right:0;z-index:20;max-width:1120px;margin:0 auto;padding:24px clamp(16px,5vw,40px) 14px}
+.has-flour .tb-header{position:fixed;top:0;left:0;right:0;z-index:20;max-width:1480px;margin:0 auto;padding:24px clamp(16px,3.5vw,48px) 14px}
 .has-flour .tb-header::before{content:'';position:absolute;inset:0 calc(50% - 50vw);background:var(--sage);opacity:var(--navbg,1);z-index:-1;box-shadow:0 1px 0 rgba(46,36,27,calc(.15 * var(--navbg,1)))}
 .has-flour .tb-header .tb-logo{opacity:var(--logo,1)}
 .has-flour .tb-links{border-color:transparent}
@@ -346,3 +346,9 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 .spot-tabs button{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--green)}
 .spot-tabs button.on{background:var(--butter);border-color:var(--butter)}
 @media (max-width:760px){.spot{grid-template-columns:1fr}.sc-card{flex-basis:78vw}}
+@media (min-width:1100px){
+  .sc-card{flex-basis:calc((100% - 60px)/4)}
+  .how{gap:28px;padding:44px 52px}
+  .how-grid{gap:40px}
+  .panel{padding:36px 40px}
+}

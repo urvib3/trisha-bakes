@@ -472,3 +472,7 @@ p,.muted,.lead,.lead-19,.answer,.how-x{text-wrap:pretty}
   *,*::before,*::after{transition-duration:.01ms!important}
 }
 .spot-ph{aspect-ratio:5/4;max-height:68vh}
+/* subtle paper grid on cream backgrounds */
+:root{--grid:linear-gradient(rgba(46,36,27,.055) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(46,36,27,.055) 1px,transparent 1px) 0 0/36px 36px}
+body{background:var(--grid),var(--sage)}
+.fh + .week::before{background:var(--grid),var(--sage)}

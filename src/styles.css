@@ -489,3 +489,15 @@ body{background:var(--grid),var(--sage)}
   .faq-jump button.on{background:var(--green);color:var(--butter);border-color:var(--green)}
   .faq-jump button:active{transform:scale(.97)}
 }
+
+/* ===== hints of dark green ===== */
+:root{--forest:#2F3A2C;--forest-ink:#3E5238;--wood-forest:linear-gradient(rgba(36,48,34,.9),rgba(36,48,34,.93)),url('/wood.jpg') center/cover}
+.eyebrow{color:var(--forest-ink)}
+.how,.ig-banner,.custom-box{background:var(--wood-forest)}
+.topic-btn.on,.sc-switch button.on,.faq-jump button.on{background:var(--forest);border-color:var(--forest)}
+.dot.on{background:var(--forest);color:var(--butter)}
+.chip{border-color:rgba(62,82,56,.28)}
+.sc-arrows button{border-color:var(--forest);color:var(--forest)}
+@media (hover:hover) and (pointer:fine){.sc-arrows button:hover{background:var(--forest);color:var(--butter)}.pill-add:hover{background:var(--forest);border-color:var(--forest)}}
+:focus-visible{outline-color:var(--forest-ink)}
+::selection{background:var(--forest);color:var(--butter)}

@@ -410,7 +410,6 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 }
 .ig-banner{border-radius:120px 28px 28px 28px}
 /* faq: offset list, rounded cta blob */
-@media (min-width:900px){.faq{margin-left:8%}}
 
 /* order: summary as a tab card */
 .summary{border-radius:24px}
@@ -476,3 +475,17 @@ p,.muted,.lead,.lead-19,.answer,.how-x{text-wrap:pretty}
 :root{--grid:linear-gradient(rgba(46,36,27,.055) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(46,36,27,.055) 1px,transparent 1px) 0 0/36px 36px}
 body{background:var(--grid),var(--sage)}
 .fh + .week::before{background:var(--grid),var(--sage)}
+
+/* faq: two-column on desktop */
+.faq-jump{display:none}
+@media (min-width:1000px){
+  .faq-layout{display:grid;grid-template-columns:minmax(300px,5fr) 8fr;gap:clamp(40px,5vw,80px);align-items:start}
+  .faq-intro{position:sticky;top:110px}
+  .faq-intro .lead{max-width:420px}
+  .faq{max-width:none}
+  .answer{max-width:760px}
+  .faq-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .faq-jump button{font:inherit;font-size:15px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--green);cursor:pointer;transition:transform .16s var(--ease-out),background-color .2s var(--ease-out)}
+  .faq-jump button.on{background:var(--green);color:var(--butter);border-color:var(--green)}
+  .faq-jump button:active{transform:scale(.97)}
+}

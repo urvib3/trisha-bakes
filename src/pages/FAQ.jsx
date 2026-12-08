@@ -53,9 +53,13 @@ export default function FAQ() {
 
   return (
     <div className="stack-l">
-      <section className="stack-s">
+      <div className="faq-layout">
+      <section className="stack-s faq-intro">
         <h1 className="h1">good <Underline><em>questions</em></Underline></h1>
         <p className="lead">pre-orders, paying, pickup, allergens — everything in one place. still stuck? <a href={IG} className="bold inherit">message me</a>.</p>
+        <div className="faq-jump" aria-label="Topics">
+          {Object.keys(LABELS).map((k) => <button key={k} className={k === topic ? 'on' : ''} onClick={() => { setTopic(k); setOpen(FAQS[k][0].id); }}>{LABELS[k]}</button>)}
+        </div>
       </section>
       <div className="faq">
         {Object.keys(LABELS).map((k) => {
@@ -86,6 +90,7 @@ export default function FAQ() {
             </div>
           );
         })}
+      </div>
       </div>
       <section className="faq-cta">
         <div className="faq-cta-text"><span className="h2-m">paying cash? <em>reply yes.</em></span><span>you'll get a text with your order number. reply YES by 5pm the day before pickup to confirm.</span></div>

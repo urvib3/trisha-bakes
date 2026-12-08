@@ -140,7 +140,12 @@ export default function FlourHero() {
       n0 = { x: L.name.cx ? (W - w) / 2 : L.name.x, y: L.name.y + (L.name.dyFrac || 0) * h, w, h };
       const c = copyEl.current, cs = L.copy;
       Object.assign(c.style, { top: cs.top + 'px', left: cs.left + 'px', right: cs.right != null ? cs.right + 'px' : 'auto', width: cs.width ? cs.width + 'px' : 'auto', alignItems: cs.align === 'left' ? 'flex-start' : 'center', textAlign: cs.align });
-      c.style.setProperty('--k', L.phone ? Math.min(1, 0.62 * L.k) : Math.max(0.6, L.k));
+      c.style.setProperty('--k', L.phone ? (W >= 600 ? Math.min(1.35, 0.8 * L.k) : Math.min(1, 0.62 * L.k)) : Math.max(0.6, L.k));
+      if (L.phone) {
+        // centre name + copy using their real heights
+        const gap = W >= 600 ? 28 : 8, blockH = h * 0.95 + gap + c.offsetHeight, y = Math.max(W < 640 ? 150 : 120, (H - blockH) / 2);
+        n0.y = y + (L.name.dyFrac || 0) * h; c.style.top = (y + h * 0.95 + gap) + 'px';
+      }
       start();
     };
 

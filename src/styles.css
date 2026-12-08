@@ -463,6 +463,7 @@ body{background:var(--grid),var(--sage)}
 
 /* faq: two-column on desktop */
 .faq-jump{display:none}
+.faq-layout{display:flex;flex-direction:column;gap:clamp(28px,6vw,40px)}
 @media (min-width:1000px){
   .faq-layout{display:grid;grid-template-columns:minmax(300px,5fr) 8fr;gap:clamp(40px,5vw,80px);align-items:start}
   .faq-intro{position:sticky;top:110px}

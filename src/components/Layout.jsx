@@ -46,6 +46,7 @@ export function Footer() {
         <Link to="/">home</Link><Link to="/menu">menu</Link><Link to="/order">order</Link><Link to="/about">about</Link><Link to="/faq">faq</Link><a href="https://instagram.com/trisha_bakes">instagram</a>
       </div>
       <span>pre-order only · apple pay or cash</span>
+      <div className="footer-legal"><Link to="/privacy">privacy</Link><Link to="/terms">terms + refunds</Link><Link to="/sms">text messages</Link><span>made in a home kitchen · fremont, ca</span></div>
       <p className="allergy"><strong>allergy warning:</strong> everything is made in a home kitchen that handles all the major allergens, so cross-contact can happen with any bake. if you have a food allergy, please be careful and message me before ordering.</p>
     </footer>
   );

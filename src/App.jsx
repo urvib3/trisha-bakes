@@ -6,8 +6,9 @@ import Menu from './pages/Menu.jsx';
 import Order from './pages/Order.jsx';
 import About from './pages/About.jsx';
 import FAQ from './pages/FAQ.jsx';
+import { Privacy, Terms, Sms } from './pages/Legal.jsx';
 
-const TITLES = { '/': 'trisha bakes', '/menu': 'menu — trisha bakes', '/order': 'order — trisha bakes', '/about': 'about — trisha bakes', '/faq': 'faq — trisha bakes' };
+const TITLES = { '/': 'trisha bakes', '/menu': 'menu — trisha bakes', '/order': 'order — trisha bakes', '/about': 'about — trisha bakes', '/faq': 'faq — trisha bakes', '/privacy': 'privacy — trisha bakes', '/terms': 'terms — trisha bakes', '/sms': 'text messages — trisha bakes' };
 
 // ── tb-fx: page fade (0.18s out, then in; old page stays until swap, so no blank flash) ──
 export default function App() {
@@ -35,6 +36,9 @@ export default function App() {
             <Route path="/order" element={<Order />} />
             <Route path="/about" element={<About />} />
             <Route path="/faq" element={<FAQ />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/sms" element={<Sms />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>

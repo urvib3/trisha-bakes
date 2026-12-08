@@ -486,3 +486,17 @@ body{background:var(--grid),var(--sage)}
 @media (hover:hover) and (pointer:fine){.sc-arrows button:hover{background:var(--forest);color:var(--butter)}.pill-add:hover{background:var(--forest);border-color:var(--forest)}}
 :focus-visible{outline-color:var(--forest-ink)}
 ::selection{background:var(--forest);color:var(--butter)}
+
+/* legal pages */
+.legal{max-width:760px;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.65;padding-bottom:20px}
+.legal h1{margin:0 0 6px}
+.legal h2{font-family:var(--f-serif);font-variation-settings:'SOFT' 100,'WONK' 1;font-weight:500;font-size:28px;letter-spacing:-.012em;margin:22px 0 0}
+.legal p,.legal ul{margin:0}
+.legal ul{padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.legal a{color:inherit;font-weight:600}
+.legal-foot{margin-top:24px!important;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+.footer-legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--muted)}
+.footer-legal a{color:inherit;min-height:32px;display:inline-flex;align-items:center}
+.footer-legal span{margin-left:auto;display:inline-flex;align-items:center}
+@media (max-width:640px){.footer-legal span{margin-left:0}}
+.fine a{color:inherit;font-weight:600}

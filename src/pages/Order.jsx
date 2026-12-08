@@ -239,7 +239,7 @@ export default function Order() {
                 )}
                 {otpErr && <span role="alert" className="err">{otpErr}</span>}
                 {phoneVerified && <span className="ok">✓ phone verified</span>}
-                <span className="fine">this will sign you up to receive order updates. msg &amp; data rates may apply · reply STOP anytime to opt out.</span>
+                <span className="fine">by entering your number you agree to get texts from trisha bakes about this order (verification code, confirmation, pickup updates; about 1–4 per order, no marketing). msg &amp; data rates may apply. reply STOP to opt out, HELP for help. see <Link to="/sms">text terms</Link> and <Link to="/privacy">privacy</Link>.</span>
               </div>
               <label className="field">instagram handle
                 <input type="text" placeholder="@yourname" value={ig} onChange={(e) => setIg(e.target.value)} onBlur={() => setTouched((t) => ({ ...t, ig: true }))} autoComplete="off" autoCapitalize="none" spellCheck="false" aria-invalid={igErr}

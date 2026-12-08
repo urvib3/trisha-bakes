@@ -391,7 +391,6 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 }
 /* week heading: offset switcher */
 .week-head h2{position:relative}
-.week-head h2::after{content:'';position:absolute;left:-14px;top:-10px;width:64px;height:64px;border-radius:50%;background:var(--butter);opacity:.28;z-index:-1}
 /* menu intro: tilted note card */
 .info-strip{transform:rotate(1.5deg);border-radius:6px 22px 6px 22px;box-shadow:0 12px 26px rgba(80,55,25,.1)}
 .custom-box{border-radius:24px 24px 110px 24px}
@@ -423,3 +422,53 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
   .panel-butter{transform:rotate(.8deg) translateX(-16px)}
   .pay-panels .serif-32{font-size:clamp(32px,2.8vw,42px)}
 }
+
+/* ===== polish pass: typography + motion system ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1)}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:var(--butter);color:var(--green)}
+h1,h2,h3,.h1,.h1-80,.h2-l,.h2-xl,.serif-32,.serif-34,.serif-38,.fh-tag{text-wrap:balance}
+p,.muted,.lead,.lead-19,.answer,.how-x{text-wrap:pretty}
+.h1,.h1-80,.h1-76,.h2-l,.h2-xl,.h2-m{letter-spacing:-.022em}
+.serif-32,.serif-34,.serif-26{letter-spacing:-.012em}
+.eyebrow{letter-spacing:.09em}
+.menu-card-head .bold,.sc-card .muted,.summary,.tb-order .badge,.spot-body .muted{font-variant-numeric:tabular-nums}
+:focus-visible{outline-offset:3px;border-radius:6px}
+
+/* tactile press feedback on everything clickable */
+.btn,.pill,.pill-add,.fh-btn,.tb-order,.btn-sm,.btn-verify,.sc-switch button,.spot-tabs button,.sc-arrows button,.q-btn .q-ico,.tb-ig{
+  transition:transform .16s var(--ease-out),background-color .2s var(--ease-out),color .2s var(--ease-out),border-color .2s var(--ease-out),opacity .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+.btn:active,.pill-add:active,.fh-btn:active,.tb-order:active,.btn-sm:active,.btn-verify:active,.sc-switch button:active,.spot-tabs button:active,.tb-ig:active{transform:scale(.97)}
+.sc-arrows button:active{transform:scale(.92)}
+
+/* consistent curves for existing motion */
+.tb-card{transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+.page-in{animation:pageIn .28s var(--ease-out)} .page-out{animation:pageOut .16s var(--ease-in-out) forwards}
+.slide-up,.review-bar.in{animation:slideUp .32s var(--ease-drawer)} .review-bar.out{animation:slideDown .2s var(--ease-in-out) forwards}
+.pill-on{animation:pop .32s var(--ease-out)} .pill-confirm{animation:pop .22s var(--ease-out)}
+@keyframes pop{0%{transform:scale(.96);opacity:.6}100%{transform:scale(1);opacity:1}}
+.collapse{transition:grid-template-rows .32s var(--ease-out),opacity .24s var(--ease-out)}
+.sc-card{transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+.menu-grid .arch-card{transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+
+/* view switches crossfade instead of hard-cutting */
+@keyframes scIn{from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.sc-mode,.sc-swap{animation:scIn .3s var(--ease-out)}
+
+/* hover effects only where a real pointer exists */
+@media (hover:hover) and (pointer:fine){
+  .sc-card:hover,.tb-card:hover{box-shadow:0 14px 30px rgba(80,55,25,.12)}
+  .menu-grid .arch-card:hover{box-shadow:0 22px 44px rgba(80,55,25,.2)}
+  .tb-ig:hover{transform:rotate(-6deg)}
+}
+@media (hover:none){
+  .sc-card:hover,.tb-card:hover,.sc-pola .sc-card:hover{transform:none}
+  .sc-pola .sc-card:hover{transform:rotate(var(--r))}
+  .menu-grid .arch-card:hover{transform:none}
+  .menu-grid>.menu-card:nth-child(5n+4) .arch-card:hover{transform:rotate(-2deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .sc-mode,.sc-swap{animation:none}
+  *,*::before,*::after{transition-duration:.01ms!important}
+}
+.spot-ph{aspect-ratio:5/4;max-height:68vh}

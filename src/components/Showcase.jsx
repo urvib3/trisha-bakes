@@ -54,7 +54,7 @@ function Spotlight({ open }) {
       <button className="spot-ph" onClick={() => open(it)} aria-label={'View ' + it.name}><Camera /></button>
       <div className="spot-body">
         <span className="eyebrow">{String(i + 1).padStart(2, '0')} / {String(MENU.length).padStart(2, '0')}</span>
-        <h3 className="h2-l">{it.name}</h3>
+        <h3 key={it.name} className="h2-l sc-swap">{it.name}</h3>
         <p className="muted">{it.long || it.desc}</p>
         <span className="muted">{it.unit} · {money(priceOf(it.name, it.unit))}</span>
         <div className="spot-pill"><AddPill key={it.name} name={it.name} size={it.unit} /></div>
@@ -75,10 +75,12 @@ export default function Showcase({ open }) {
       <div className="sc-switch" role="tablist" aria-label="Preview layout">
         {MODES.map(([k, l]) => <button key={k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}
       </div>
-      {mode === 'carousel' && <Carousel open={open} />}
-      {mode === 'polaroids' && <Carousel open={open} tilt />}
-      {mode === 'spotlight' && <Spotlight open={open} />}
-      {mode === 'list' && <List open={open} />}
+      <div key={mode} className="sc-mode">
+        {mode === 'carousel' && <Carousel open={open} />}
+        {mode === 'polaroids' && <Carousel open={open} tilt />}
+        {mode === 'spotlight' && <Spotlight open={open} />}
+        {mode === 'list' && <List open={open} />}
+      </div>
     </>
   );
 }

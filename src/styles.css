@@ -393,7 +393,7 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 .week-head h2{position:relative}
 /* menu intro: tilted note card */
 .info-strip{transform:rotate(1.5deg);border-radius:6px 22px 6px 22px;box-shadow:0 12px 26px rgba(80,55,25,.1)}
-.custom-box{border-radius:24px 24px 110px 24px}
+.custom-box{border-radius:24px}
 /* about: overlapping hero, staggered values, mosaic gallery */
 @media (min-width:900px){
   .about-hero{flex-wrap:nowrap;gap:0}

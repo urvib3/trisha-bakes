@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
-// ── Flour-wipe hero on a light wood counter ──
-// Flour falls, a "hand" wipes it off to reveal the name, and as you scroll the
+// ── Flour-blow hero on a light wood counter ──
+// Flour falls, a gust blows it off to reveal the name, and as you scroll the
 // name glides into the header to become the logo. Ported from the
 // SageHeroFlourWood board (photo removed). Layouts are drawn on a
 // 1280×860 design and scaled; phones and portrait tablets get their own.
@@ -29,10 +29,10 @@ export default function FlourHero() {
   useEffect(() => {
     const root = document.documentElement;
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let W = 0, H = 0, L = null, n0 = null, raf = 0, frame = 0, wipe = null, wipeAt = 0, p = 0;
+    let W = 0, H = 0, L = null, n0 = null, raf = 0, frame = 0, gust = null, gustAt = 0, p = 0, dpr = 1;
     let ctx, air;
     const falling = [];
-    let wipePath = [];
+    const puffs = [];
 
     const grain = (x, y, a) => {
       const s = Math.random() * 3.2 + 0.8;
@@ -67,39 +67,72 @@ export default function FlourHero() {
       }
       for (let i = 0; i < 9000; i++) { const [x, y] = spot(Math.random() < 0.6); grain(x, y, 0.25 + Math.random() * 0.5); }
     };
-    const brush = (x, y, r) => {
-      ctx.globalCompositeOperation = 'destination-out';
-      const g = ctx.createRadialGradient(x, y, r * 0.3, x, y, r);
-      g.addColorStop(0, 'rgba(0,0,0,0.9)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
-      ctx.globalCompositeOperation = 'source-over';
+    // soft, wind-stretched clear (wider than tall, feathered)
+    const blowClear = (x, y, rx, ry, strength, ang = 0) => {
+      ctx.save(); ctx.globalCompositeOperation = 'destination-out';
+      ctx.translate(x, y); ctx.rotate(ang); ctx.scale(rx / ry, 1);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, ry);
+      g.addColorStop(0, `rgba(0,0,0,${strength})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, ry, 0, 6.283); ctx.fill();
+      ctx.restore();
     };
-    const makeWipe = () => {
-      const b = box(), path = [], rs = Math.max(0.5, b.h / 200);
-      for (let row = 0; row < 3; row++) {
-        const y0 = b.y + b.h * (0.18 + row * 0.33) + (Math.random() - 0.5) * 24 * rs;
-        const x0 = b.x - 30 - Math.random() * 50, x1 = b.x + b.w + 30 + Math.random() * 50;
-        const ph = Math.random() * 6, dir = row % 2 ? -1 : 1;
-        for (let t = 0; t <= 1; t += 0.016) {
-          const u = dir > 0 ? t : 1 - t;
-          path.push([x0 + (x1 - x0) * u + (Math.random() - 0.5) * 6, y0 + (Math.sin(u * Math.PI * 1.3 + ph) * 22 - Math.sin(u * Math.PI) * 16) * rs, (62 + Math.sin(t * 8 + ph) * 16 + Math.random() * 12) * rs]);
+    // how much flour sits at a point (0..1), so puffs only rise where there was flour
+    const flourAt = (x, y) => {
+      if (x < 0 || y < 0 || x >= W || y >= H) return 0;
+      return ctx.getImageData(Math.round(x * dpr), Math.round(y * dpr), 1, 1).data[3] / 255;
+    };
+    const puff = (x, y, vx, vy, amt) => {
+      const n = Math.round(amt * (2 + Math.random() * 3));
+      for (let i = 0; i < n; i++) {
+        const big = Math.random() < 0.18;
+        puffs.push({ x: x + (Math.random() - 0.5) * 10, y: y + (Math.random() - 0.5) * 10,
+          vx: vx * (0.6 + Math.random() * 0.8), vy: vy + (Math.random() - 0.5) * 1.6 - 0.25,
+          r: big ? 5 + Math.random() * 9 : 0.8 + Math.random() * 1.8, a: big ? 0.18 : 0.75, life: 40 + Math.random() * 50, t: 0 });
+      }
+      if (puffs.length > 1800) puffs.splice(0, puffs.length - 1800);
+    };
+    // a gust sweeps across the name from the left, with a ragged front
+    const makeGust = () => {
+      const b = box(), rs = Math.max(0.5, b.h / 200), rows = [];
+      const cy = b.y + b.h / 2, half = b.h / 2 + 55 * rs;
+      for (let y = cy - half; y <= cy + half; y += 8 * rs) {
+        const d = Math.abs(y - cy) / half, fall = d < 0.62 ? 1 : Math.max(0.08, 1 - (d - 0.62) / 0.38);
+        rows.push({ y, lag: Math.random() * 90 * rs * (0.5 + d), s: (0.4 + Math.random() * 0.5) * fall * (d > 0.62 && Math.random() < 0.35 ? 0.3 : 1) });
+      }
+      return { x0: b.x - 120 * rs, x1: b.x + b.w + 160 * rs, rs, rows, t: 0, dur: 75 };
+    };
+    const stepGust = (g, quiet) => {
+      const u = g.t / g.dur, e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      const front = g.x0 + (g.x1 - g.x0) * e, speed = (g.x1 - g.x0) / g.dur * 1.6;
+      for (const r of g.rows) {
+        const x = front - r.lag, y = r.y + Math.sin(x / 60 + r.lag) * 4 * g.rs;
+        if (!quiet && Math.random() < 0.5) { const f = flourAt(x + 14 * g.rs, y); if (f > 0.08) puff(x + 14 * g.rs, y, speed * 0.55, -0.3, f * 1.4); }
+        blowClear(x, y, 46 * g.rs, 13 * g.rs, r.s);
+      }
+      g.t++;
+      if (g.t > g.dur && !quiet) {
+        // blown flour settles in soft drifts past the name
+        for (const r of g.rows) if (Math.random() < 0.5) {
+          const x = g.x1 - r.lag * 0.6 + Math.random() * 60 * g.rs, rad = (18 + Math.random() * 30) * g.rs;
+          const gr = ctx.createRadialGradient(x, r.y, 0, x, r.y, rad);
+          gr.addColorStop(0, `rgba(255,253,247,${0.25 + Math.random() * 0.3})`); gr.addColorStop(1, 'rgba(255,253,247,0)');
+          ctx.fillStyle = gr; ctx.fillRect(x - rad, r.y - rad, rad * 2, rad * 2);
         }
       }
-      return path;
+      return g.t > g.dur;
     };
     const start = () => {
-      ctx.clearRect(0, 0, W, H); falling.length = 0; wipe = null;
-      wipePath = makeWipe();
-      if (calm) { settleNow(); wipePath.forEach(([x, y, r]) => brush(x, y, r)); return; }
-      sprinkle(); wipeAt = frame + 150;
+      ctx.clearRect(0, 0, W, H); falling.length = 0; puffs.length = 0; gust = null;
+      if (calm) { settleNow(); const g = makeGust(); for (let i = 0; i < 2; i++) { g.t = 0; while (!stepGust(g, true)); } return; }
+      sprinkle(); gustAt = frame + 150;
     };
 
     const setup = () => {
       W = stage.current.clientWidth; H = stage.current.clientHeight;
       L = layout(W, H);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       for (const c of [cv.current, airCv.current]) { c.width = W * dpr; c.height = H * dpr; }
-      ctx = cv.current.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx = cv.current.getContext('2d', { willReadFrequently: true }); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       air = airCv.current.getContext('2d'); air.setTransform(dpr, 0, 0, dpr, 0, 0);
       const n = nameEl.current;
       n.style.fontSize = L.name.font + 'px'; n.style.transform = 'none';
@@ -153,10 +186,16 @@ export default function FlourHero() {
       }
       air.clearRect(0, 0, W, H);
       if (falling.length) { air.fillStyle = 'rgba(255,255,252,0.95)'; for (const f of falling) if (!f.drift && f.delay <= 0) air.fillRect(f.x, f.y, 2, 4); }
-      if (wipeAt && frame >= wipeAt) { wipe = 0; wipeAt = 0; }
-      if (wipe !== null) {
-        for (let j = 0; j < 3 && wipe < wipePath.length; j++, wipe++) { const [x, y, r] = wipePath[wipe]; brush(x, y, r); }
-        if (wipe >= wipePath.length) wipe = null;
+      if (gustAt && frame >= gustAt) { gust = makeGust(); gustAt = 0; }
+      if (gust && stepGust(gust)) { gust = null; }
+      if (puffs.length) {
+        for (let i = puffs.length - 1; i >= 0; i--) {
+          const q = puffs[i];
+          q.t++; q.x += q.vx; q.y += q.vy; q.vx *= 0.965; q.vy = q.vy * 0.97 - 0.015 + (Math.random() - 0.5) * 0.25;
+          const k = 1 - q.t / q.life;
+          if (k <= 0) { puffs.splice(i, 1); continue; }
+          air.fillStyle = `rgba(255,253,247,${q.a * k})`; air.beginPath(); air.arc(q.x, q.y, q.r * (1 + (1 - k) * 0.8), 0, 6.283); air.fill();
+        }
       }
       const target = progress();
       p += (target - p) * (calm ? 1 : 0.18);
@@ -165,14 +204,24 @@ export default function FlourHero() {
       raf = requestAnimationFrame(loop);
     };
 
-    // wipe the flour with a mouse (touch keeps scrolling)
+    // blow the flour with the mouse: it scatters in the direction you move (touch keeps scrolling)
     let last = null;
     const onMove = (e) => {
       if (e.pointerType === 'touch' || p > 0.15) { last = null; return; }
       const r = cv.current.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { last = null; return; }
       const l = { x: e.clientX - r.left, y: e.clientY - r.top };
-      if (last) { const st = Math.ceil(Math.hypot(l.x - last.x, l.y - last.y) / 12); for (let i = 1; i <= st; i++) brush(last.x + (l.x - last.x) * i / st, last.y + (l.y - last.y) * i / st, 46); }
+      if (last) {
+        const dx = l.x - last.x, dy = l.y - last.y, d = Math.hypot(dx, dy);
+        if (d > 1.5) {
+          const ux = dx / d, uy = dy / d, sp = Math.min(d, 40), st = Math.ceil(d / 14);
+          for (let i = 1; i <= st; i++) {
+            const x = last.x + dx * i / st + ux * 18, y = last.y + dy * i / st + uy * 18;
+            const f = flourAt(x, y); if (f > 0.08 && Math.random() < 0.7) puff(x, y, ux * sp * 0.35 + 1, uy * sp * 0.35, f);
+            blowClear(x, y, 34 + sp * 0.4, 22, 0.32, Math.atan2(uy, ux));
+          }
+        }
+      }
       last = l;
     };
     const again = () => { window.scrollTo({ top: sec.current.offsetTop, behavior: 'smooth' }); start(); };

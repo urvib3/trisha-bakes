@@ -4,7 +4,7 @@
   --ph:#E6D8C1; --ph-ink:#6B5A3E; --accent:#8F5420; --err:#A12A1F; --soft:#D9C7AC;
   --wood-dark:linear-gradient(rgba(40,30,22,.92),rgba(40,30,22,.94)),url('/wood.jpg') center/cover;
   --wood-light:linear-gradient(160deg,#F3DDB0,#EBCB92);
-  --f-logo:'Nanum Pen Script',cursive; --f-serif:'Fraunces',Georgia,serif; --f-body:'Bricolage Grotesque',system-ui,sans-serif;
+  --f-logo:'Nanum Pen Script',cursive; --f-serif:'Fraunces Variable','Fraunces',Georgia,serif; --f-body:'Bricolage Grotesque Variable',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -297,7 +297,7 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 .fh{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:100vh;height:100svh;margin-bottom:calc(-1 * clamp(48px,6vw,72px))}
 .fh + .week{position:relative;z-index:2;padding-top:clamp(28px,4vw,48px)}
 .fh + .week::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--sage);border-radius:28px 28px 0 0;box-shadow:0 -18px 40px rgba(60,40,10,.18)}
-.fh-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#D6B98E url('/wood.jpg') center/cover no-repeat;color:var(--green);font-family:'Bricolage Grotesque',var(--f-body)}
+.fh-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#D6B98E url('/wood.jpg') center/cover no-repeat;color:var(--green);font-family:'Bricolage Grotesque Variable',var(--f-body)}
 .fh-name{position:absolute;left:0;top:0;margin:0;font-family:var(--f-logo);font-weight:400;line-height:1;white-space:nowrap;transform-origin:0 0;z-index:4;will-change:transform;color:var(--green)}
 .fh-flour{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;display:block}
 .fh-air{z-index:6}
@@ -307,10 +307,10 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 .fh-sub{font-size:clamp(15px,calc(19px * var(--k,1)),28px);color:#5B4A33}
 .fh-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:inherit}
 .fh-copy[style*="center"] .fh-btns{justify-content:center}
-.fh-btn{min-height:max(52px,calc(60px * var(--k,1)));padding:0 calc(32px * var(--k,1));border-radius:999px;font:600 max(16px,calc(19px * var(--k,1))) 'Bricolage Grotesque',sans-serif;display:inline-flex;align-items:center;text-decoration:none}
+.fh-btn{min-height:max(52px,calc(60px * var(--k,1)));padding:0 calc(32px * var(--k,1));border-radius:999px;font:600 max(16px,calc(19px * var(--k,1))) 'Bricolage Grotesque Variable',sans-serif;display:inline-flex;align-items:center;text-decoration:none}
 .fh-btn.dark{background:var(--green);color:var(--butter)} .fh-btn.dark:hover{color:#fff}
 .fh-btn.line{border:1.5px solid var(--green);color:var(--green)}
-.fh-again{position:absolute;right:28px;bottom:18px;z-index:9;border:1.5px solid var(--green);background:transparent;color:var(--green);border-radius:999px;min-height:44px;padding:0 16px;font:600 13px 'Bricolage Grotesque',sans-serif}
+.fh-again{position:absolute;right:28px;bottom:18px;z-index:9;border:1.5px solid var(--green);background:transparent;color:var(--green);border-radius:999px;min-height:44px;padding:0 16px;font:600 13px 'Bricolage Grotesque Variable',sans-serif}
 /* home with flour hero: header floats over it; logo appears once the name docks */
 .has-flour .tb-header{position:fixed;top:0;left:0;right:0;z-index:20;max-width:1480px;margin:0 auto;padding:24px clamp(16px,3.5vw,48px) 14px}
 .has-flour .tb-header::before{content:'';position:absolute;inset:0 calc(50% - 50vw);background:var(--sage);opacity:var(--navbg,1);z-index:-1;box-shadow:0 1px 0 rgba(46,36,27,calc(.15 * var(--navbg,1)))}

@@ -501,3 +501,14 @@ body{background:var(--grid),var(--sage)}
 .footer-legal span{margin-left:auto;display:inline-flex;align-items:center}
 @media (max-width:640px){.footer-legal span{margin-left:0}}
 .fine a{color:inherit;font-weight:600}
+/* order page: green accents */
+.summary{background:var(--wood-forest)}
+.step-h{color:var(--forest-ink)}
+.day.on,.pay-opt.on{border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+.slot{border-color:var(--forest);color:var(--forest)}
+.slot.on{background:var(--forest);color:var(--butter)}
+.circle{border-color:var(--forest);color:var(--forest)} .circle.dark{background:var(--forest);color:var(--butter)}
+.btn-verify{background:var(--forest)}
+input.good{border-color:var(--forest-ink)!important}
+.ok{color:var(--forest-ink)}
+.field input:focus-visible,.otp input:focus-visible{outline-color:var(--forest-ink)}

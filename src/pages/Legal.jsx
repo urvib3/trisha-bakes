@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 // Placeholders in [brackets] must be filled in before launch.
-const UPDATED = '[effective date]';
+const UPDATED = 'december 8, 2026';
 const CONTACT = '[contact email]';
 const IG = 'https://ig.me/m/trisha_bakes';
 

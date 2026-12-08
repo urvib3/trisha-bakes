@@ -317,9 +317,6 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 .has-flour .tb-header .tb-logo{opacity:var(--logo,1)}
 .has-flour .tb-links{border-color:transparent}
 /* home product showcase experiments */
-.sc-switch{display:flex;flex-wrap:wrap;gap:6px;margin:-8px 0 18px}
-.sc-switch button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--muted);cursor:pointer}
-.sc-switch button.on{background:var(--green);color:var(--butter);border-style:solid;border-color:var(--green)}
 .sc{position:relative}
 .sc-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;scrollbar-width:none;margin:0 -4px}
 .sc-track::-webkit-scrollbar{display:none}
@@ -337,15 +334,7 @@ input.bad{border-color:var(--err)!important} input.good{border-color:var(--accen
 .sc-pola .sc-card:hover{transform:rotate(0) translateY(-6px) scale(1.02)}
 .sc-pola .sc-ph{border-radius:2px;aspect-ratio:1}
 .sc-pola h3{font-family:'Nanum Pen Script',cursive;font-size:34px;font-variation-settings:normal}
-.spot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.spot-ph{aspect-ratio:1;border:0;border-radius:28px;background:var(--ph);color:var(--ph-ink);display:grid;place-items:center;cursor:pointer}
-.spot-body{display:flex;flex-direction:column;gap:12px}
-.spot-body h3{margin:0}
-.spot-pill{display:flex;width:min(260px,100%)}.spot-pill .pill{flex:1}
-.spot-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.spot-tabs button{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--green)}
-.spot-tabs button.on{background:var(--butter);border-color:var(--butter)}
-@media (max-width:760px){.spot{grid-template-columns:1fr}.sc-card{flex-basis:78vw}}
+@media (max-width:760px){.sc-card{flex-basis:78vw}}
 @media (min-width:1100px){
   .sc-card{flex-basis:calc((100% - 60px)/4)}
   .how{gap:28px;padding:44px 52px}
@@ -431,13 +420,13 @@ p,.muted,.lead,.lead-19,.answer,.how-x{text-wrap:pretty}
 .h1,.h1-80,.h1-76,.h2-l,.h2-xl,.h2-m{letter-spacing:-.022em}
 .serif-32,.serif-34,.serif-26{letter-spacing:-.012em}
 .eyebrow{letter-spacing:.09em}
-.menu-card-head .bold,.sc-card .muted,.summary,.tb-order .badge,.spot-body .muted{font-variant-numeric:tabular-nums}
+.menu-card-head .bold,.sc-card .muted,.summary,.tb-order .badge{font-variant-numeric:tabular-nums}
 :focus-visible{outline-offset:3px;border-radius:6px}
 
 /* tactile press feedback on everything clickable */
-.btn,.pill,.pill-add,.fh-btn,.tb-order,.btn-sm,.btn-verify,.sc-switch button,.spot-tabs button,.sc-arrows button,.q-btn .q-ico,.tb-ig{
+.btn,.pill,.pill-add,.fh-btn,.tb-order,.btn-sm,.btn-verify,.sc-arrows button,.q-btn .q-ico,.tb-ig{
   transition:transform .16s var(--ease-out),background-color .2s var(--ease-out),color .2s var(--ease-out),border-color .2s var(--ease-out),opacity .2s var(--ease-out),box-shadow .2s var(--ease-out)}
-.btn:active,.pill-add:active,.fh-btn:active,.tb-order:active,.btn-sm:active,.btn-verify:active,.sc-switch button:active,.spot-tabs button:active,.tb-ig:active{transform:scale(.97)}
+.btn:active,.pill-add:active,.fh-btn:active,.tb-order:active,.btn-sm:active,.btn-verify:active,.tb-ig:active{transform:scale(.97)}
 .sc-arrows button:active{transform:scale(.92)}
 
 /* consistent curves for existing motion */
@@ -451,8 +440,6 @@ p,.muted,.lead,.lead-19,.answer,.how-x{text-wrap:pretty}
 .menu-grid .arch-card{transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out)}
 
 /* view switches crossfade instead of hard-cutting */
-@keyframes scIn{from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
-.sc-mode,.sc-swap{animation:scIn .3s var(--ease-out)}
 
 /* hover effects only where a real pointer exists */
 @media (hover:hover) and (pointer:fine){
@@ -467,10 +454,8 @@ p,.muted,.lead,.lead-19,.answer,.how-x{text-wrap:pretty}
   .menu-grid>.menu-card:nth-child(5n+4) .arch-card:hover{transform:rotate(-2deg)}
 }
 @media (prefers-reduced-motion:reduce){
-  .sc-mode,.sc-swap{animation:none}
   *,*::before,*::after{transition-duration:.01ms!important}
 }
-.spot-ph{aspect-ratio:5/4;max-height:68vh}
 /* subtle paper grid on cream backgrounds */
 :root{--grid:linear-gradient(rgba(46,36,27,.055) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(46,36,27,.055) 1px,transparent 1px) 0 0/36px 36px}
 body{background:var(--grid),var(--sage)}
@@ -494,7 +479,7 @@ body{background:var(--grid),var(--sage)}
 :root{--forest:#2F3A2C;--forest-ink:#3E5238;--wood-forest:linear-gradient(rgba(36,48,34,.9),rgba(36,48,34,.93)),url('/wood.jpg') center/cover}
 .eyebrow{color:var(--forest-ink)}
 .how,.ig-banner,.custom-box{background:var(--wood-forest)}
-.topic-btn.on,.sc-switch button.on,.faq-jump button.on{background:var(--forest);border-color:var(--forest)}
+.topic-btn.on,.faq-jump button.on{background:var(--forest);border-color:var(--forest)}
 .dot.on{background:var(--forest);color:var(--butter)}
 .chip{border-color:rgba(62,82,56,.28)}
 .sc-arrows button{border-color:var(--forest);color:var(--forest)}

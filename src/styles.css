@@ -514,3 +514,12 @@ input.good{border-color:var(--forest-ink)!important}
 .field input:focus-visible,.otp input:focus-visible{outline-color:var(--forest-ink)}
 
 .menu-grid{align-items:start}
+/* menu hover: the whole card lifts as one piece — no separate box around the text */
+.menu-grid .menu-card{transition:transform .45s var(--ease-out)}
+.menu-grid .menu-card .arch-card{transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out),border-radius .6s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .menu-grid .menu-card:hover{transform:translateY(-6px);box-shadow:none}
+  .menu-grid .menu-card:hover .arch-card{transform:scale(1.015);box-shadow:0 26px 50px -12px rgba(80,55,25,.28)}
+  .menu-grid>.menu-card:nth-child(5n+4):hover .arch-card{transform:rotate(-1deg) scale(1.015)}
+  .menu-grid .menu-card .arch-card:hover{transform:scale(1.015)}
+}

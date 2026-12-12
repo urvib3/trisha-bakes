@@ -523,3 +523,14 @@ input.good{border-color:var(--forest-ink)!important}
   .menu-grid>.menu-card:nth-child(5n+4):hover .arch-card{transform:rotate(-1deg) scale(1.015)}
   .menu-grid .menu-card .arch-card:hover{transform:scale(1.015)}
 }
+/* pinned header on every page except order (home uses its own hero version) */
+html:not(.has-flour) .tb-header.pinned{position:sticky;top:0;z-index:20;padding-bottom:14px;transition:transform .35s var(--ease-out)}
+html:not(.has-flour) .tb-header.pinned::before{content:'';position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:rgba(245,237,224,.93);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);opacity:0;box-shadow:0 1px 0 rgba(46,36,27,.12);transition:opacity .25s var(--ease-out)}
+html:not(.has-flour) .tb-header.pinned.scrolled::before{opacity:1}
+html:not(.has-flour){scroll-padding-top:110px}
+@media (max-width:640px){
+  html:not(.has-flour) .tb-header.pinned{padding-top:16px;padding-bottom:6px}
+  html:not(.has-flour) .tb-header.pinned.tucked{transform:translateY(-100%)}
+  html:not(.has-flour) .tb-header.pinned.tucked::before{box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){html:not(.has-flour) .tb-header.pinned{transition:none}}

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useCart } from '../lib/cart.jsx';
 import { Basket, Instagram } from './Icons.jsx';
@@ -19,8 +20,28 @@ export function Header() {
   const { pathname } = useLocation();
   const onOrder = pathname === '/order';
   const nav = [['/', 'home'], ['/menu', 'menu'], ['/about', 'about'], ['/faq', 'faq']];
+  // Header stays pinned while scrolling (not on the order page). It gets its background once
+  // the page moves, and on phones it tucks away while scrolling down and returns on scroll up.
+  const [scrolled, setScrolled] = useState(false);
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    if (onOrder) return;
+    let last = window.scrollY, raf = 0;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY, d = y - last;
+        setScrolled(y > 8);
+        if (Math.abs(d) > 6) { setTucked(d > 0 && y > 160); last = y; }
+      });
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf); setTucked(false); };
+  }, [onOrder, pathname]);
+  const cls = 'tb-header' + (onOrder ? '' : ' pinned') + (scrolled ? ' scrolled' : '') + (tucked ? ' tucked' : '');
   return (
-    <header className="tb-header">
+    <header className={cls}>
       <Link to="/" className="tb-logo" aria-label="trisha bakes — home" onClick={(e) => samePage(e, '/', pathname)}>
         {LOGO.map((c, i) => <span key={i} className="tb-l" style={{ animationDelay: i * 0.04 + 's' }} aria-hidden="true">{c === ' ' ? ' ' : c}</span>)}
       </Link>

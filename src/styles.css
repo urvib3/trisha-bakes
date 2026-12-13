@@ -534,3 +534,11 @@ html:not(.has-flour){scroll-padding-top:110px}
   html:not(.has-flour) .tb-header.pinned.tucked::before{box-shadow:none}
 }
 @media (prefers-reduced-motion:reduce){html:not(.has-flour) .tb-header.pinned{transition:none}}
+/* menu: four-item rhythm — wide/narrow, then narrow/wide */
+@media (min-width:900px){
+  .menu-grid>.menu-card:nth-child(4n+1){grid-column:span 7;margin-top:0}
+  .menu-grid>.menu-card:nth-child(4n+2){grid-column:span 5;margin-top:28px}
+  .menu-grid>.menu-card:nth-child(4n+3){grid-column:span 5;margin-top:-12px}
+  .menu-grid>.menu-card:nth-child(4n+4){grid-column:span 7;margin-top:36px}
+  .menu-grid>.menu-card:nth-child(4n+4) .arch-card{aspect-ratio:3/2;transform:rotate(-1.2deg)}
+}

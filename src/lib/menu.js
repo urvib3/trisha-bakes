@@ -3,7 +3,7 @@
 export const MENU = [
   {
     name: 'banana bread cookies',
-    sizes: [['1 cookie', 3], ['half dozen', 16], ['dozen', 30]],
+    sizes: [['1 cookie', 3.5], ['half dozen', 18], ['dozen', 34]],
     unit: 'half dozen',
     allergy: 'wheat, milk, banana',
     desc: 'chewy middles, crisp edges, ripe banana + chocolate.',
@@ -15,7 +15,7 @@ export const MENU = [
   },
   {
     name: 'chocolate chip cookies',
-    sizes: [['1 cookie', 3], ['half dozen', 15], ['dozen', 28]],
+    sizes: [['1 cookie', 3], ['half dozen', 16], ['dozen', 30]],
     unit: 'half dozen',
     allergy: 'wheat, milk, egg, soy',
     desc: 'brown butter, pools of chocolate.',
@@ -25,7 +25,7 @@ export const MENU = [
   },
   {
     name: 'toffee cookies',
-    sizes: [['1 cookie', 3.5], ['half dozen', 17], ['dozen', 32]],
+    sizes: [['1 cookie', 3], ['half dozen', 16], ['dozen', 30]],
     unit: 'half dozen',
     allergy: 'wheat, milk, egg, soy, almond',
     desc: 'buttery toffee bits + chocolate.',
@@ -35,7 +35,7 @@ export const MENU = [
   },
   {
     name: 'biscoff cookies',
-    sizes: [['1 cookie', 3.5], ['half dozen', 17], ['dozen', 32]],
+    sizes: [['1 cookie', 3.5], ['half dozen', 18], ['dozen', 34]],
     unit: 'half dozen',
     allergy: 'wheat, milk, egg, soy',
     desc: 'cookie butter swirl, spiced crumbs.',

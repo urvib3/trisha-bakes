@@ -4,7 +4,7 @@ export const MENU = [
   {
     name: 'banana bread cookies',
     sizes: [['1 cookie', 3.5], ['half dozen', 18], ['dozen', 34]],
-    unit: 'half dozen',
+    unit: '1 cookie',
     allergy: 'wheat, milk, banana',
     desc: 'chewy middles, crisp edges, ripe banana + chocolate.',
     menuDesc: 'chewy in the middle, crisp at the edges — ripe banana, a little cinnamon and lots of melty chocolate.',
@@ -16,7 +16,7 @@ export const MENU = [
   {
     name: 'chocolate chip cookies',
     sizes: [['1 cookie', 3], ['half dozen', 16], ['dozen', 30]],
-    unit: 'half dozen',
+    unit: '1 cookie',
     allergy: 'wheat, milk, egg, soy',
     desc: 'brown butter, pools of chocolate.',
     menuDesc: 'the classic, done right — brown butter, golden edges, a soft middle and big pools of chocolate.',
@@ -26,7 +26,7 @@ export const MENU = [
   {
     name: 'toffee cookies',
     sizes: [['1 cookie', 3], ['half dozen', 16], ['dozen', 30]],
-    unit: 'half dozen',
+    unit: '1 cookie',
     allergy: 'wheat, milk, egg, soy, almond',
     desc: 'buttery toffee bits + chocolate.',
     menuDesc: 'chewy brown sugar cookies packed with crunchy buttery toffee bits and chocolate.',
@@ -36,7 +36,7 @@ export const MENU = [
   {
     name: 'biscoff cookies',
     sizes: [['1 cookie', 3.5], ['half dozen', 18], ['dozen', 34]],
-    unit: 'half dozen',
+    unit: '1 cookie',
     allergy: 'wheat, milk, egg, soy',
     desc: 'cookie butter swirl, spiced crumbs.',
     menuDesc: 'warm-spiced cookie dough with a biscoff cookie-butter swirl and crushed biscoff on top.',

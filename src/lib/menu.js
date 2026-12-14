@@ -43,6 +43,26 @@ export const MENU = [
     long: 'a soft, warmly spiced cookie made with biscoff cookie butter, swirled with more cookie butter and topped with crushed biscoff cookies for crunch.',
     store: 'best within 2–3 days. keep in an airtight container. great slightly warmed.',
   },
+  {
+    name: 'brownies',
+    sizes: [['1 brownie', 3], ['half dozen', 16], ['dozen', 30]],
+    unit: '1 brownie',
+    allergy: 'wheat, milk, egg, soy',
+    desc: 'fudgy middle, crackly top.',
+    menuDesc: 'classic fudgy brownies — dense, chocolatey middles and a shiny, crackly top.',
+    long: 'dense, fudgy brownies made with real chocolate and cocoa, with a shiny, crackly top. baked in a pan and cut into big squares.',
+    store: 'keep covered at room temperature for up to 4 days, or freeze for up to 3 months. best at room temp, or 10 seconds in the microwave for gooey.',
+  },
+  {
+    name: 'brookies',
+    sizes: [['1 brookie', 3.5], ['half dozen', 18], ['dozen', 34]],
+    unit: '1 brookie',
+    allergy: 'wheat, milk, egg, soy',
+    desc: 'half brownie, half cookie.',
+    menuDesc: 'the best of both: a fudgy brownie layer under a chewy chocolate chip cookie layer.',
+    long: 'a brownie and a chocolate chip cookie baked together: a fudgy brownie base topped with a chewy, golden chocolate chip cookie layer, cut into squares so every bite gets both.',
+    store: 'keep covered at room temperature for up to 4 days, or freeze for up to 3 months. 10 seconds in the microwave brings back the gooey middle.',
+  },
 ];
 
 export const ALLERGY_FALLBACK =

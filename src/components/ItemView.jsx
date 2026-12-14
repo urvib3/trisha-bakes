@@ -27,7 +27,7 @@ export default function ItemView({ item, crumb, onBack, onOpen }) {
         <div className="item-info">
           <h1 className="item-title">{item.name}</h1>
           <div className="item-price"><strong>{money(price)}</strong><span>· {size}</span></div>
-          <div className="sizes">
+          {item.sizes.length > 1 && <div className="sizes">
             <span className="eyebrow">choose a size</span>
             <div className="size-row">
               {item.sizes.map(([label, p]) => (
@@ -36,7 +36,7 @@ export default function ItemView({ item, crumb, onBack, onOpen }) {
                 </button>
               ))}
             </div>
-          </div>
+          </div>}
           <p className="item-long">{item.long}</p>
           <AddPill name={item.name} size={size} big />
           <span className="small muted">pickup wednesday or friday · order by 5pm the day before · apple pay or cash</span>

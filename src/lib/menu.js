@@ -45,7 +45,7 @@ export const MENU = [
   },
   {
     name: 'brownies',
-    sizes: [['1 brownie', 5], ['half dozen', 28], ['dozen', 54]],
+    sizes: [['1 brownie', 5]],
     unit: '1 brownie',
     allergy: 'wheat, milk, egg, soy',
     desc: 'fudgy middle, crackly top.',
@@ -55,7 +55,7 @@ export const MENU = [
   },
   {
     name: 'brookies',
-    sizes: [['1 brookie', 6], ['half dozen', 34], ['dozen', 66]],
+    sizes: [['1 brookie', 6]],
     unit: '1 brookie',
     allergy: 'wheat, milk, egg, soy',
     desc: 'half brownie, half cookie.',

@@ -58,9 +58,9 @@ export const MENU = [
     sizes: [['1 brookie', 6]],
     unit: '1 brookie',
     allergy: 'wheat, milk, egg, soy',
-    desc: 'half brownie, half cookie.',
-    menuDesc: 'the best of both: a fudgy brownie layer under a chewy chocolate chip cookie layer.',
-    long: 'a brownie and a chocolate chip cookie baked together: a fudgy brownie base topped with a chewy, golden chocolate chip cookie layer, cut into squares so every bite gets both.',
+    desc: 'fudgy brownie + cookie dough chunks.',
+    menuDesc: 'a fudgy brownie loaded with big chunks of chocolate chip cookie dough, baked right in.',
+    long: 'a big fudgy brownie with chunks of chocolate chip cookie dough folded in and baked right in, so you get pockets of chewy, golden cookie in every bite of rich chocolate.',
     store: 'keep covered at room temperature for up to 4 days, or freeze for up to 3 months. 10 seconds in the microwave brings back the gooey middle.',
   },
 ];

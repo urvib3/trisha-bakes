@@ -11,7 +11,7 @@ export const MENU = [
     long: 'banana bread meets the classic chocolate chip cookie: soft, chewy centers and crisp golden edges, made with really ripe banana, brown sugar, vanilla and a warm pinch of cinnamon, then loaded with melty chocolate.',
     inside: 'salted butter, brown sugar, granulated sugar, ripe banana, vanilla extract, flour, cornstarch, baking soda, salt, cinnamon, chocolate chips.',
     allergens: "contains wheat, milk and banana. the recipe has no eggs or nuts, and the chocolate chips may contain soy. made in a home kitchen that handles lots of different ingredients, including all the major allergens, so i can't promise anything is allergen-free.",
-    store: 'best within 2–3 days. keep in an airtight container. for a warm, gooey cookie, microwave for 30–60 seconds — or however you like it.',
+    store: 'best within 2–3 days. keep in an airtight container. to warm up, pop it in the oven at 350°F for 3–5 minutes for the best texture.',
   },
   {
     name: 'chocolate chip cookies',
@@ -23,7 +23,7 @@ export const MENU = [
     long: 'a classic chocolate chip cookie made with salted butter and brown sugar: crisp golden edges, a soft, chewy middle and plenty of melty chocolate chips.',
     inside: 'salted butter, brown sugar, granulated sugar, eggs, vanilla extract, all-purpose flour, baking soda, chocolate chips.',
     allergens: "contains wheat, milk and egg. chocolate chips usually contain soy. made in a home kitchen that handles lots of different ingredients, including all the major allergens, so i can't promise anything is allergen-free.",
-    store: 'best within 2–3 days. keep in an airtight container. 10 seconds in the microwave brings back the gooey middle.',
+    store: 'best within 2–3 days. keep in an airtight container. to warm up, pop it in the oven at 350°F for 3–5 minutes for the best texture.',
   },
   {
     name: 'toffee cookies',
@@ -35,7 +35,7 @@ export const MENU = [
     long: 'a chewy brown sugar cookie made with salted butter and loaded with crunchy toffee pieces. the toffee melts a little at the edges into chewy caramel pockets.',
     inside: 'salted butter, brown sugar, granulated sugar, eggs, vanilla extract, all-purpose flour, baking soda, toffee pieces.',
     allergens: "contains wheat, milk and egg. store-bought toffee pieces often contain soy and almonds. made in a home kitchen that handles lots of different ingredients, including all the major allergens, so i can't promise anything is allergen-free.",
-    store: 'best within 3 days. keep in an airtight container so the toffee stays crunchy.',
+    store: 'best within 2–3 days. keep in an airtight container. to warm up, pop it in the oven at 350°F for 3–5 minutes for the best texture.',
   },
   {
     name: 'biscoff cookies',
@@ -47,7 +47,7 @@ export const MENU = [
     long: 'a chewy brown sugar cookie made with salted butter and biscoff spread, so every bite tastes like warm, caramelized cookie butter.',
     inside: 'salted butter, brown sugar, granulated sugar, eggs, vanilla extract, all-purpose flour, baking soda, biscoff spread.',
     allergens: "contains wheat, milk and egg. biscoff spread contains wheat and soy. made in a home kitchen that handles lots of different ingredients, including all the major allergens, so i can't promise anything is allergen-free.",
-    store: 'best within 2–3 days. keep in an airtight container. great slightly warmed.',
+    store: 'best within 2–3 days. keep in an airtight container. to warm up, pop it in the oven at 350°F for 3–5 minutes for the best texture.',
   },
   {
     name: 'brownies',
@@ -59,7 +59,7 @@ export const MENU = [
     long: 'dense, fudgy brownies made with real chocolate and cocoa, with a shiny, crackly top. baked in a pan and cut into big, generous squares.',
     inside: 'chocolate, salted butter, granulated sugar, eggs, vanilla extract, cocoa powder, flour.',
     allergens: "contains wheat, milk and egg. chocolate usually contains soy. made in a home kitchen that handles lots of different ingredients, including all the major allergens, so i can't promise anything is allergen-free.",
-    store: 'keep covered at room temperature for up to 4 days, or freeze for up to 3 months. best at room temp, or 10 seconds in the microwave for gooey.',
+    store: 'best within 2–3 days. keep in an airtight container. to warm up, pop it in the oven at 350°F for 3–5 minutes for the best texture.',
   },
   {
     name: 'brookies',
@@ -71,7 +71,7 @@ export const MENU = [
     long: 'a big fudgy brownie with chunks of chocolate chip cookie dough folded in and baked right in, so you get pockets of chewy, golden cookie in every bite of rich chocolate.',
     inside: 'brownie: chocolate, salted butter, granulated sugar, eggs, vanilla extract, cocoa powder, flour.\ncookie dough: salted butter, brown sugar, granulated sugar, eggs, vanilla extract, all-purpose flour, baking soda, chocolate chips.',
     allergens: "contains wheat, milk and egg. chocolate and chocolate chips usually contain soy. made in a home kitchen that handles lots of different ingredients, including all the major allergens, so i can't promise anything is allergen-free.",
-    store: 'keep covered at room temperature for up to 4 days, or freeze for up to 3 months. 10 seconds in the microwave brings back the gooey middle.',
+    store: 'best within 2–3 days. keep in an airtight container. to warm up, pop it in the oven at 350°F for 3–5 minutes for the best texture.',
   },
 ];
 

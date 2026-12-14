@@ -547,3 +547,4 @@ html:not(.has-flour){scroll-padding-top:110px}
   .menu-grid>.menu-card:nth-child(5n+5) .arch-card{aspect-ratio:16/10}
   .menu-grid>.menu-card:nth-child(6) .arch-card{aspect-ratio:1;border-radius:28px 28px 120px 28px}
 }
+.info-row>span:last-child{white-space:pre-line}

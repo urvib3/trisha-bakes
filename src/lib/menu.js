@@ -69,7 +69,7 @@ export const MENU = [
     desc: 'fudgy brownie + cookie dough chunks.',
     menuDesc: 'a fudgy brownie loaded with big chunks of chocolate chip cookie dough, baked right in.',
     long: 'a big fudgy brownie with chunks of chocolate chip cookie dough folded in and baked right in, so you get pockets of chewy, golden cookie in every bite of rich chocolate.',
-    inside: 'brownie: chocolate, salted butter, granulated sugar, eggs, vanilla extract, cocoa powder, flour. cookie dough: salted butter, brown sugar, granulated sugar, eggs, vanilla extract, all-purpose flour, baking soda, chocolate chips.',
+    inside: 'brownie: chocolate, salted butter, granulated sugar, eggs, vanilla extract, cocoa powder, flour.\ncookie dough: salted butter, brown sugar, granulated sugar, eggs, vanilla extract, all-purpose flour, baking soda, chocolate chips.',
     allergens: "contains wheat, milk and egg. chocolate and chocolate chips usually contain soy. made in a home kitchen that handles lots of different ingredients, including all the major allergens, so i can't promise anything is allergen-free.",
     store: 'keep covered at room temperature for up to 4 days, or freeze for up to 3 months. 10 seconds in the microwave brings back the gooey middle.',
   },

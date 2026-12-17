@@ -253,7 +253,7 @@ export default function FlourHero() {
         <canvas ref={cv} className="fh-flour" aria-hidden="true" />
         <canvas ref={airCv} className="fh-flour fh-air" aria-hidden="true" />
         <div ref={copyEl} className="fh-copy">
-          <span className="fh-tag">freshly baked desserts, ready for pickup at school.</span>
+          <span className="fh-tag">cookies and brownies,<br />available for pickup at{"\u00a0"}school.</span>
           <span className="fh-sub">order by 5pm the day before. pickup is wednesdays and fridays.</span>
           <div className="fh-btns">
             <Link to="/menu" className="fh-btn dark">order now</Link>

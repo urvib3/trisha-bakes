@@ -50,6 +50,18 @@ export const MENU = [
     store: 'best within 2–3 days. keep in an airtight container. to warm up, pop it in the oven at 350°F for 3–5 minutes for the best texture.',
   },
   {
+    name: 'cookies and cream cookies',
+    sizes: [['1 cookie', 3.5], ['half dozen', 18], ['dozen', 34]],
+    unit: '1 cookie',
+    allergy: 'wheat, milk, egg, soy',
+    desc: 'buttery cookie + crushed oreos.',
+    menuDesc: 'a chewy brown sugar cookie packed with big chunks of crushed oreo cookies.',
+    long: 'a chewy brown sugar cookie made with salted butter and loaded with chunks of oreo cookies, so you get cookies-and-cream crunch in every bite.',
+    inside: 'salted butter, brown sugar, granulated sugar, eggs, vanilla extract, all-purpose flour, baking soda, oreo cookies.',
+    allergens: "contains wheat, milk and egg. oreo cookies contain wheat and soy. made in a home kitchen that handles lots of different ingredients, including all the major allergens, so i can't promise anything is allergen-free.",
+    store: 'best within 2–3 days. keep in an airtight container. to warm up, pop it in the oven at 350°F for 3–5 minutes for the best texture.',
+  },
+  {
     name: 'brownies',
     sizes: [['1 brownie', 5]],
     unit: '1 brownie',

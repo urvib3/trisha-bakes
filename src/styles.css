@@ -548,3 +548,9 @@ html:not(.has-flour){scroll-padding-top:110px}
   .menu-grid>.menu-card:nth-child(6) .arch-card{aspect-ratio:1;border-radius:28px 28px 120px 28px}
 }
 .info-row>span:last-child{white-space:pre-line}
+.fh-tag{text-wrap:balance}
+/* seven-item menu: the last card shares its row with the custom box */
+@media (min-width:900px){
+  .menu-grid>.menu-card:nth-child(7):nth-last-child(2){grid-column:span 5}
+  .menu-grid>.menu-card:nth-child(7):nth-last-child(2)+.custom-box{grid-column:span 7;align-self:center}
+}
